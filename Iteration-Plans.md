@@ -1,3 +1,5 @@
+Below are proposed but not firm.
+
 ### June 2023
 * Language service
 * Katas
