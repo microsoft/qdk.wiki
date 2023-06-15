@@ -1,3 +1,5 @@
+Below are proposed but not firm.
+ 
 ### Themes for 2023
 For 2023, the main themes are:
 * Q# running in the browser 
