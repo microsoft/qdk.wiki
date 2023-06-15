@@ -15,7 +15,7 @@
 * Hardware targeting
 
 ### October 2023
-* Submitting to Azure
+* IR compatible with submission to Azure
 * Docs
 * Alpha release
 
