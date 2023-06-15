@@ -1,17 +1,16 @@
 ### Themes for 2023
 For 2023, the main themes are:
-* 1st adaptive hybrid computing's programming language in the browser 
-with Q# on quantum.microsoft.com
+* Q# running in the browser 
 * A new QDK 
 * An enhanced VSCode extension
-* Katas tutorials available on quantum.microsoft.com
+* Tutorials available
 * New compilation to QIR and submission to Azure
 
-### Q# language on quantum.microsoft.com
+### Q# language 
 * Full Q# language support 
 * Core Q# libraries and samples 
 * Code runner and sparse simulator 
-* Katas in the browser
+* Tutorials content completed 
 
 ### VSCode Extension
 * Syntax highlighting
