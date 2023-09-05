@@ -15,4 +15,4 @@ The Jupyter Notebook integration provides for a Q# cell type for entering Q# cod
 
 When working either in Python directly, or via Jupyter Notebooks, this allows for interactive experimentation of the Q# code being developed.
 
-See the [Installation](./Installation.md) page for details on installing the VS Code extension or Python packages.
+See the [Installation](./Installation) page for details on installing the VS Code extension or Python packages.
