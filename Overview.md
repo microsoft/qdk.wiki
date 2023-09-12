@@ -5,7 +5,7 @@ The Q# repo publishes several artifacts to assist with quantum development. Thes
 - A [VS Code extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode-dev) for working with Q# code - either as standalone files or in Jupyter Notebook cells.
 - A [Python package](https://pypi.org/project/qsharp-lang/) for interacting with Q# code and compiling to a format for submission to Azure Quantum.
 
-The VS Code extension and Python package also include a quantum simulator for evaluating Q# code as if running on an 'ideal' (i.e. noise free) quantum computer to aid in development.
+The VS Code extension and Python package also include a quantum simulator for evaluating Q# code as if running on an 'ideal' (i.e. noise free) quantum computer to aid in development. It also supports debugging of Q# code, including breakpoints, stepping, local variables view, and global quantum state view.
 
 When editing Q# files (with a .qs file extension) in VS Code, the extension provides features such as error messages, code completions, hover info, go to definition, and more. It also includes debugging functionality such as breakpoints, stepping, and inspecting values.
 
