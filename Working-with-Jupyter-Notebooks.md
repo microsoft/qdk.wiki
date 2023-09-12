@@ -8,7 +8,7 @@ For an overview of what you can do with Q# and Python, you can browse the sample
 
 ## Tutorial: Q# in Jupyter Notebooks and VS Code
 
-In this tutorial we will use VS Code, Q#, Python and Jupyter Notebooks to build a quantum random bit generator, simulate the program locally and submit the program to Azure Quantum.
+In this tutorial we will use VS Code, Q#, Python and Jupyter Notebooks to build a quantum random bit generator.
 
 ### 1. Install VS Code and extensions
 
