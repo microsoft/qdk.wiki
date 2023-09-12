@@ -1,6 +1,6 @@
 ## Editing Q# in VS Code
 
-The recommended way of developing Q# code is in VS Code with the Azure Quantum Developer Kit extension. This extension provides both a rich Q# development environment and Azure Quantum integration. Features of the extension include: 
+The recommended way of developing Q# code is in VS Code with the [Azure Quantum Developer Kit extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode-dev). This extension provides both a rich Q# development environment and Azure Quantum integration. Features of the extension include: 
 
 - Syntax highlighting and basic syntax features (e.g. brace matching)
 - Q# cell support in Jupyter notebooks. The extension will detect `%%qsharp` magic cells and automatically update the cell language to Q#
