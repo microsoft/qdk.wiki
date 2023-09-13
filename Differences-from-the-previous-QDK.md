@@ -1,5 +1,5 @@
 ## Language Syntax Updates
-This section details some of the updates to the Q# language that what syntax can be used in a valid program.
+This section details some of the updates to the Q# language and what syntax can be used in a valid program.
 
 ### Expression-based
 As part of developing the new compiler, the Q# language has been updated to be expression-based instead of statement-based. This allows for new use of existing syntax, such as embedding an if-expression into another expression:
