@@ -6,6 +6,7 @@ To work with Q# files in VS Code, only the VS Code extension is needed. To insta
 
 ![image](https://github.com/microsoft/qsharp/assets/10567287/1859c653-52d9-4b41-a6d2-9f88477e0ad4)
 
+The Q# extension is fully compatible with [vscode.dev](https://code.visualstudio.com/blogs/2021/10/20/vscode-dev) and [github.dev](https://docs.github.com/en/codespaces/the-githubdev-web-based-editor) web-based editors, so you can use it to run, debug, and submit Q# code from your browser all without requiring any local installation.
 
 ## Python and Jupyter
 
