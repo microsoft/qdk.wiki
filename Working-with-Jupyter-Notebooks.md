@@ -1,5 +1,3 @@
-# Working with Jupyter Notebooks
-
 The `qsharp-lang` pip package provides seamless interoperability between Q# and Python. You can execute Q# code right from your Python script or Jupyter notebook.
 
 ## Sample Notebooks
@@ -8,7 +6,17 @@ For an overview of what you can do with Q# and Python, you can browse the sample
 
 ## Tutorial: Q# in Jupyter Notebooks and VS Code
 
-In this tutorial we will use VS Code, Q#, Python and Jupyter Notebooks to build a quantum random bit generator.
+In this tutorial we will use VS Code, Q#, Python and Jupyter Notebooks to build a quantum random bit generator, simulate it locally, then submit it to Azure Quantum.
+
+1. [Install VS Code and extensions](#1-install-vs-code-and-extensions)
+2. [Create a Jupyter Notebook](#2-create-a-jupyter-notebook)
+3. [Install `qsharp-lang`](#3-install--qsharp-lang-)
+4. [Run Q# in a notebook cell](#4-run-q--in-a-notebook-cell)
+5. [Use Q# operation results from Python](#5-use-q--operation-results-from-python)
+6. [Run multiple shots of the simulation](#6-run-multiple-shots-of-the-simulation)
+7. [Plot simulation results in a histogram](#7-plot-simulation-results-in-a-histogram)
+9. [Compile your program using the Base profile](#9-compile-your-program-using-the-base-profile)
+8. [Submit to Azure Quantum](#8-submit-to-azure-quantum)
 
 ### 1. Install VS Code and extensions
 
@@ -176,6 +184,99 @@ plt.show()
 ![image](https://github.com/microsoft/qsharp/assets/16928427/e4962fea-e46c-4e3a-8cad-c14c12eb86f0)
 
 Just as we would expect, the number of occurrences of `One` and `Zero` are about equal.
+
+### 9. Compile your program using the Base profile
+
+We can now run our program on real quantum hardware or simulators hosted on Azure Quantum.
+
+Unlike the local quantum simulator, Azure Quantum backends do not yet support the full capabilities required to run any Q# programs. 
+In order to compile and submit Q# programs to Azure Quantum, we need to set our _target profile_ to tell Q# which capabilities
+that our target hardware supports.
+
+In a new Python code cell, reinitialize the Q# interpreter with the base profile:
+
+```python
+qsharp.init(target_profile=qsharp.TargetProfile.Base)
+```
+
+This reconfigures the Q# interpreter so that only operations included in the Base target profile are permitted in our program.
+
+In the next code cell, let's redefine our random number generator operation to get ready to compile and submit it to Azure Quantum.
+
+```qsharp
+%%qsharp
+
+operation Random() : Result {
+    use q = Qubit();
+    H(q);
+    let result = M(q);
+    Reset(q);
+    return result
+}
+
+operation RandomNBits(N: Int): Result[] {
+    mutable results = [];
+    for i in 0 .. N - 1 {
+        let r = Random();
+        set results += [r];
+    }
+    return results
+}
+```
+
+### 8. Submit to Azure Quantum
+
+For this part, you'll need the `azure-quantum` package. Install it using pip:
+
+```python
+%pip install azure-quantum
+```
+
+You will also need an Azure Quantum workspace set up if you don't already have one. For instructions on how to create a workspace, see the documentation at: 
+[Create an Azure Quantum workspace](https://learn.microsoft.com/en-us/azure/quantum/how-to-create-workspace?tabs=payg%2Ctabid-quick)
+
+In your notebook, run a code cell initializing the following variables for your own workspace:
+
+```python
+subscription_id = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+resource_group = 'myresourcegroup'
+workspace_name = 'myworkspace'
+location = 'mylocation'
+```
+
+Now, connect to Azure Quantum and submit your Q# program:
+
+```python
+import azure.quantum
+
+operation = qsharp.compile("RandomNBits(4)")
+
+workspace = azure.quantum.Workspace(
+    subscription_id=subscription_id,
+    resource_group=resource_group,
+    name=workspace_name,
+    location=location,
+)
+target = workspace.get_targets("rigetti.sim.qvm")
+job = target.submit(operation, "my-azure-quantum-job", input_params={ "count": 100 })
+job.get_results()
+```
+
+Running this cell may cause a browser window to open up, or display instructions on how to sign in to Azure Quantum in the cell output. Follow the instructions for signing in to allow the script to continue.
+
+Let's take a closer look at the call to Q# above:
+
+```python
+operation = qsharp.compile("RandomNBits(4)")
+```
+
+The string `"RandomNBits(4)"` is called an _entry expression_, and it's exactly what it reads like: a call into the `RandomNBits` function with `4` as the argument. This expression is treated as the entry point to the program submitted to Azure Quantum. You can pass any valid Q# expression as the entry expression.
+
+Once the job is done executing on Azure Quantum, the results will be shown in the cell output:
+
+![image](https://github.com/microsoft/qsharp/assets/16928427/5be3ff31-ee43-46cf-af94-c6765fd7021a)
+
+You can now generate a histogram from these results just like we did above with the local simulation, or post-process the results using any Python library of your choosing.
 
 ## Using other editors
 
