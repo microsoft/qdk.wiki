@@ -66,7 +66,7 @@ Local variables can now be explicitly typed using the same syntax as types for c
 ```qsharp
 let x : Int[] = [];
 ```
-Explicit types are not required but can sometimes be helpful when resolving type ambiguity for functions that accept generics, such as `Length`.
+Explicit types are not required but can sometimes be helpful when resolving type ambiguity for functions that accept generics, such as `Length`. The previous pattern for handling this, adding concrete types to a generic function invocation with syntax like `Length<Int[]>([]);`, is no longer supported.
 
 ### Implicit Namespace Prelude
 Name resolution now incorporates an implicit prelude which is a set of namespaces that are treated as if they had been opened as long as no other resolved names supersede them. The namespaces that are treated this way are `Microsoft.Quantum.Core`, `Microsoft.Quantum.Canon`, and `Microsoft.Quantum.Intrinsic`. These do not need to be explicitly opened expect when using aliases or otherwise differentiating from potential conflicts.
