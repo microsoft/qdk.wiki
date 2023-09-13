@@ -28,7 +28,10 @@ The extension includes a debugger. The debugger can handle typical breakpoint-st
 To start the debugger, click the debug icon in the top left of VS Code. Select "Debug Q# File".
 <img alt="image" src="https://github.com/microsoft/qsharp/assets/12157751/396a86b9-94f8-45a2-ba53-25a37f0c44a8">
 
-From here, the state of the program should be visible in the debugger pane on the left, and breakpoints will work. For fun, try stepping through an adjoint section. The debugger will show you how the adjoint is generated and applied.
+From here, the state of the program should be visible in the debugger pane on the left, and breakpoints will work. You can see the qubit state as well as local variable state in the "Variables" section:
+
+<img  alt="image" src="https://github.com/microsoft/qsharp/assets/12157751/d324a6f9-3854-4a7f-ac9e-3f646aded3e7">
+ For fun, try stepping through an adjoint section. The debugger will show you how the adjoint is generated and applied.
 
 ### Running via Azure Quantum
 
