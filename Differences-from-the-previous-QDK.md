@@ -1,5 +1,4 @@
 ## Language Syntax Updates
-This section details some of the updates to the Q# language and what syntax can be used in a valid program.
 
 ### Expression-based
 As part of developing the new compiler, the Q# language has been updated to be expression-based instead of statement-based. This allows for new use of existing syntax, such as embedding an if-expression into another expression:
@@ -34,6 +33,23 @@ let flip = {
 };
 ```
 
+### Items as Statements
+Items like `newtype`, `operation`, `function` and even `open` can now appear as statements within a local scope. This allows for definition of local helper types and callables, as well as scoped includes. For example, a local helper function can be defined just before it is needed:
+```qsharp
+function ShowDecrement() : Unit {
+    open Microsoft.Quantum.Arrays;
+    let before = [1, 2, 3];
+
+    function SubOne(in : Int) : Int {
+        in - 1
+    }
+
+    let after = Mapped(SubOne, before);
+    // after will be [0, 1, 2]
+}
+```
+Both the function `SubOne` and the open of the `Microsoft.Quantum.Arrays` namespace are scoped to the `ShowDecrement` function and do not affect code outside of that.
+
 ### Explicit Types for Local Variables
 Local variables can now be explicitly typed using the same syntax as types for callable argument declarations:
 ```qsharp
@@ -47,8 +63,16 @@ Name resolution now incorporates an implicit prelude which is a set of namespace
 ## Standard Library
 The Q# standard library is now hosted in the same repository as the compiler and runtime, and can be found in the [top-level library folder](https://github.com/microsoft/qsharp/tree/main/library). Not all functionality and features have been migrating from the existing Q# libraries, found at [https://github.com/microsoft/QuantumLibraries](https://github.com/microsoft/QuantumLibraries). If an item from the previous library is needed for a program, that item and any dependencies can be copied into the source program. If any library functionality is critical to a workflow and should be considered for inclusion in the new standard library, please file an issue with the details.
 
-## Sparse Simulation by Default
+## Simulation
+
+### Sparse Simulation by Default
 The new QDK uses a built-in sparse state quantum simulator as the default target for local simulation. This simulator is written in Rust and comes from the [QIR Runner](https://github.com/qir-alliance/qir-runner) repository, allowing it to compile to WASM and run across a variety of environments. Currently this is the only simulation backend available in the QDK, though other backends are under consideration for future integration. For more information on the sparse simulation design, see [Testing large quantum algorithms using sparse simulation](https://devblogs.microsoft.com/qsharp/testing-large-quantum-algorithms-using-sparse-simulation/).
+
+### Stricter Checks on Qubit Release
+The previous QDK had historically relaxed the requirement that qubits be in the ground or |0⟩ state before being released at the end of their scope, such that a qubit that has been measured and not operated on any further was also safe to release since the simulator would automatically reset the qubit. However, this caused confusion when the same program was run on real quantum hardware where such an automatic reset is not present and qubits may be reused in an unexpected state. For the new QDK we've returned to the stricter behavior of enforcing qubits are in the ground state on release. This helps algorithm authors verify the behavior of their algorithm for correctness in preparation for running on hardware.
+
+### Decomposed Multi-Controlled Gates
+The new QDK now uses decomposition strategies for multi-controlled gates. While this doesn't take advantage of shortcuts available to simulation where multi-controlled gates are easily implemented, it does more closely match the behavior of physical quantum systems. This means performing a gate with a large number of control qubits will incur additional qubit allocations and preparation gates the same way it would when compiled for execution on hardware. For more details on the decomposition algorithms used, see the implementation in the [standard library](https://github.com/microsoft/qsharp/tree/main/library).
 
 ## QIR Generation
 The new QDK produces QIR by generating the textual representation of LLVM (.ll) instead of using bitcode (.bc). Most targets and tools that accept bitcode can also parse textual LLVM, including tools like [PyQIR](https://github.com/qir-alliance/pyqir) and [QIR Runner](https://github.com/qir-alliance/qir-runner).
