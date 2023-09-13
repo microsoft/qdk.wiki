@@ -1,8 +1,15 @@
 # Submitting jobs to Azure Quantum
 
+Integration with Azure Quantum is done via a section added to the Explorer view of the VS Code sidebar. Ensure this is open via `Cmd/Ctrl+Shift+E` or the `View` menu, then expand the `QUANTUM WORKSPACES` section. Before sign-in, it will appear as shown below:
+
+<img width="467" alt="image" src="https://github.com/microsoft/qsharp/assets/993909/452c2f28-0416-404b-9152-df24ac1f6f7b">
+ 
+
 To submit to real quantum environments, or to use a specific vendor's simulator, you can submit your Q# file to Azure Quantum. Note that **only base-profile-compliant quantum programs can be submitted to Azure Quantum**. In the VS Code status bar, if you see an indicator stating "QIR:Full", click on it and switch the QIR profile to Base before proceeding.
 
 <img height="40px" alt="image" src="https://github.com/microsoft/qsharp/assets/12157751/1dbba4bb-a592-4f33-bf4f-1c34f0f50ce9">
+
+
 
 Follow the following steps to submit your base-profile-compliant Q# file to Azure Quantum:
 1. Sign in to an Azure Quantum Workspace.
