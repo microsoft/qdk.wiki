@@ -1,5 +1,7 @@
 # Submitting jobs to Azure Quantum
 
+NOTE: For the VS Code extension to be able to submit jobs and fetch results, the Azure Storage Account underlying the Azure Quantum Workspace may need to have CORS configured correctly. See the wiki page [Enabling Cors](https://github.com/microsoft/qsharp/wiki/Enabling-CORS) for details.
+
 Integration with Azure Quantum is done via a section added to the Explorer view of the VS Code sidebar. Ensure this is open via `Cmd/Ctrl+Shift+E` or the `View` menu, then expand the `QUANTUM WORKSPACES` section. Before sign-in, it will appear as shown below:
 
 <img width="467" alt="image" src="https://github.com/microsoft/qsharp/assets/993909/452c2f28-0416-404b-9152-df24ac1f6f7b">
