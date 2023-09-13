@@ -26,7 +26,7 @@ After developing a Q# quantum algorithm, you have the option to run your code. T
 
 ### Running Locally on a Quantum Simulator
 
-In VS Code, access the Command Palette (`ctrl`/`cmd`+`shift`+`P`). Run the command "Debug: Run Q# File". This will run the file on your computer, using a quantum simulator. Note that this command only appears if you currently have a ".qs" file selected and open.
+In VS Code, access the Command Palette (`ctrl`/`cmd`+`shift`+`P`). Run the command "Debug: Run Q# File". This will run the file on your computer, using a quantum simulator. (You can also use the Play icon and drop-down in the top-right of the editor. See the screenshot in `Debugging Locally` section following. Or simply press Ctrl-F5). Note that this command only appears if you currently have a ".qs" file selected and open. You can see the output from the program in the VS Code `Debug Console` output pane.
 
 ### Debugging Locally
 
