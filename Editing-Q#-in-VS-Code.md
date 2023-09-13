@@ -13,6 +13,13 @@ The recommended way of developing Q# code is in VS Code with the [Azure Quantum 
 - Snippet and sample support
 - Completions
 
+## Samples
+
+Several common quantum algorithms are provided as samples in the completion list. After creating a new `.qs` document, type `sample` to filter the completion list to them, and tab-complete to insert the sample.
+
+<img width="413" alt="image" src="https://github.com/microsoft/qsharp/assets/993909/88789934-4475-4fd2-b6a2-e2bd2ff4042b">
+
+
 ## Running and Debugging Q# Code
 
 After developing a Q# quantum algorithm, you have the option to run your code. This can be done either locally on a quantum simulator, for free; or via submission to Azure Quantum, for a price. 
