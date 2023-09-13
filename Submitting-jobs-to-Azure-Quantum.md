@@ -9,6 +9,7 @@ Follow the following steps to submit your base-profile-compliant Q# file to Azur
 2. Select a provider.
     1. Ensure you have a Q# file selected and open.
     2. Find the "Quantum Workspaces" section 
-![image](https://github.com/microsoft/qsharp/assets/12157751/d9ae45f5-7a79-433e-9a61-46b54bd17505)
+![image](https://github.com/microsoft/qsharp/assets/12157751/18bd7615-91eb-4bb9-92c5-f0de2341e2f4)
+
     3. Select the provider you want to submit to.
     4. Either click the ⏵︎ (Play) button to the right of the provider, or run the "Q#: Submit current Q# program" command from the Command Palette while a provider is selected.
