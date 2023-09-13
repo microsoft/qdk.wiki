@@ -14,3 +14,6 @@ Follow the following steps to submit your base-profile-compliant Q# file to Azur
 
     3. Select the provider you want to submit to.
     4. Either click the ⏵︎ (Play) button to the right of the provider, or run the "Q#: Submit current Q# program" command from the Command Palette while a provider is selected. (Note: These will only be available if the provider selected supports jobs targeting the QIR Base profile, which not all do currently).
+    5. Enter a friendly name and the number of shots for the job submission in the input boxes that appear.
+    6. After a short while, if submitted successfully, the new job should appear in the Jobs list for the workspace. Currently you need to manually refresh using the Refresh icon in the tree view to update this list.
+    7. If the job completed successfully, you will see an icon to the right of the job in the tree view to download the results. (Currently a histogram in text format).
