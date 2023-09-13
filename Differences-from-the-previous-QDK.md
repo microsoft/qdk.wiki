@@ -50,6 +50,17 @@ function ShowDecrement() : Unit {
 ```
 Both the function `SubOne` and the open of the `Microsoft.Quantum.Arrays` namespace are scoped to the `ShowDecrement` function and do not affect code outside of that.
 
+### Name Shadowing
+The new QDK allows for shadowing of resolved names where this was disallowed in the previous QDK. This allows for easier reuse of code that includes variable or callable names without the need for a mutable variable:
+```qsharp
+function Shadowing(input : Int) : Double {
+    let input = 2 * input;
+    let output = Calculate(input);
+    let output = IntAsDouble(output);
+    return output;
+}
+```
+
 ### Explicit Types for Local Variables
 Local variables can now be explicitly typed using the same syntax as types for callable argument declarations:
 ```qsharp
