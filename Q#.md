@@ -1,5 +1,3 @@
-# Q#
-
 This GitHub repository is the home for development of the Q# language and tooling.
 
 If you are looking to get started writing Q# with the Visual Studio Code extension or Python packages, see the [[Installation]] page and other wiki pages on usage.
