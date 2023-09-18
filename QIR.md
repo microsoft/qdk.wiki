@@ -1,0 +1,1 @@
+TODO: Details about what QIR is, the different profiles, different levels of hardware support, what the compiler can generate, how to use targets that don't support QIR (yet), how to view it, etc.
