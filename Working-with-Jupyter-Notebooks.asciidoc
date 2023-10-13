@@ -79,24 +79,24 @@ Create a new code cell and paste the following code into it:
 open Microsoft.Quantum.Diagnostics;
 
 operation RandomBit() : Result {
-    // Qubits are only accesible for the duration of the scope where they
-    // are allocated and are automatically released at the end of the scope.
-    use qubit = Qubit();
+    // Qubits are only accesible for the duration of the scope where they
+    // are allocated and are automatically released at the end of the scope.
+    use qubit = Qubit();
 
-    // Set the qubit in superposition by applying a Hadamard transformation.
-    H(qubit);
+    // Set the qubit in superposition by applying a Hadamard transformation.
+    H(qubit);
 
-    DumpMachine();
+    DumpMachine();
 
-    // Measure the qubit. There is a 50% probability of measuring either
-    // `Zero` or `One`.
-    let result = M(qubit);
+    // Measure the qubit. There is a 50% probability of measuring either
+    // `Zero` or `One`.
+    let result = M(qubit);
 
-    Message($"The result of the measurement is {result}.");
+    Message($"The result of the measurement is {result}.");
 
-    // Reset the qubit so it can be safely released.
-    Reset(qubit);
-    return result;
+    // Reset the qubit so it can be safely released.
+    Reset(qubit);
+    return result;
 }
 
 // Call the operation we defined above.
@@ -128,9 +128,9 @@ Create a new code cell and type:
 r = qsharp.eval("RandomBit()")
 
 if r == qsharp.Result.One:
-    i = 1
+    i = 1
 else:
-    i = 0
+    i = 0
 
 print(f"Python: Got integer {i}!")
 ```
