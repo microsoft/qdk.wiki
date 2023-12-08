@@ -95,4 +95,4 @@ function ResultAsBool(input : Result) : Bool {
     input == One
 }
 ```
-Adaptive and Full QIR generation are on the roadmap but not yet implemented.
+Adaptive QIR generation is on the roadmap but not yet implemented.
