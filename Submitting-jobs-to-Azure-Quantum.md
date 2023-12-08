@@ -9,7 +9,7 @@ Integration with Azure Quantum is done via a section added to the Explorer view 
 <img width="467" alt="image" src="https://github.com/microsoft/qsharp/assets/993909/452c2f28-0416-404b-9152-df24ac1f6f7b">
  
 
-To submit to real quantum environments, or to use a specific vendor's simulator, you can submit your Q# file to Azure Quantum. Note that **only base-profile-compliant quantum programs can be submitted to Azure Quantum**. In the VS Code status bar, if you see an indicator stating "QIR:Full", click on it and switch the QIR profile to Base before proceeding.
+To submit to real quantum environments, or to use a specific vendor's simulator, you can submit your Q# file to Azure Quantum. Note that **only base-profile-compliant quantum programs can be submitted to Azure Quantum**. In the VS Code status bar, if you see an indicator stating "Unrestricted", click on it and switch the QIR profile to Base before proceeding.
 
 <img height="40px" alt="image" src="https://github.com/microsoft/qsharp/assets/12157751/1dbba4bb-a592-4f33-bf4f-1c34f0f50ce9">
 
