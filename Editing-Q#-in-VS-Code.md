@@ -44,6 +44,24 @@ From here, the state of the program should be visible in the debugger pane on th
 
 See [this wiki article](https://github.com/microsoft/qsharp/wiki/Submitting-jobs-to-Azure-Quantum) for instructions on submitting to Azure.
 
-## Single File Limitations
+## Q# Projects
+Q# supports the notion of _Q# projects_, which are multiple Q# files that are compiled together as one unit. To create a Q# project, create a folder and add a file called `qsharp.json` to it. `qsharp.json` should look like this:
 
-Currently, Q# is limited to single file submissions. This means that your entire program must be contained within a single Q# source file. This will change in the future, when multi-file support is introduced (see [#493](https://github.com/microsoft/qsharp/issues/493) for context).
+```json
+{
+  "author": "your name here",
+  "license": "your chosen license here"
+}
+```
+
+Q# source files are read from `src/`:
+
+```
+.
+├── qsharp.json
+└── src/
+    ├── Main.qs
+    ├── Foo.qs
+    └── bar/
+        └── Bar.qs
+```
