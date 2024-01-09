@@ -2,7 +2,7 @@ The `qsharp-lang` pip package provides seamless interoperability between Q# and 
 
 ## Sample Notebooks
 
-For an overview of what you can do with Q# and Python, you can browse the sample Jupyter notebooks at [pip/samples/sample.ipynb](../blob/main/pip/samples/sample.ipynb) and [pip/samples/azure_submission.ipynb](../blob/main/pip/samples/azure_submission.ipynb).
+For an overview of what you can do with Q# and Python, you can browse the sample Jupyter notebooks at [pip/samples/sample.ipynb](../blob/main/pip/samples/sample.ipynb), [pip/samples/azure_submission.ipynb](../blob/main/pip/samples/azure_submission.ipynb) and [pip/samples/project.ipynb](../blob/main/pip/samples/project.ipynb).
 
 ## Tutorial: Q# in Jupyter Notebooks and VS Code
 
