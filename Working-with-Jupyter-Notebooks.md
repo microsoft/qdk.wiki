@@ -1,4 +1,4 @@
-The `qsharp-lang` pip package provides seamless interoperability between Q# and Python. You can execute Q# code right from your Python script or Jupyter notebook.
+The `qsharp` pip package provides seamless interoperability between Q# and Python. You can execute Q# code right from your Python script or Jupyter notebook.
 
 ## Sample Notebooks
 
@@ -10,7 +10,7 @@ In this tutorial we will use VS Code, Q#, Python and Jupyter Notebooks to build 
 
 1. [Install VS Code and extensions](#1-install-vs-code-and-extensions)
 2. [Create a Jupyter Notebook](#2-create-a-jupyter-notebook)
-3. [Install `qsharp-lang`](#3-install--qsharp-lang-)
+3. [Install `qsharp`](#3-install--qsharp-)
 4. [Run Q# in a notebook cell](#4-run-q--in-a-notebook-cell)
 5. [Use Q# operation results from Python](#5-use-q--operation-results-from-python)
 6. [Run multiple shots of the simulation](#6-run-multiple-shots-of-the-simulation)
@@ -42,19 +42,19 @@ In the upper right hand corner of the notebook, VS Code will display the version
 
 If VS Code could not find a suitable Python environment, there will be a button instead to select a Jupyter kernel. Click on it and follow the prompts to create or select a Python environment.
 
-### 3. Install `qsharp-lang`
+### 3. Install `qsharp`
 
-It's time to install the Q# package, `qsharp-lang`.
+It's time to install the Q# package, `qsharp`.
 
 In your notebook, create a Code cell and type:
 
 ```python
-%pip install qsharp-lang
+%pip install --upgrade qsharp
 ```
 
-Click the "play" button to execute the cell. The `qsharp-lang` pip package will be installed.
+Click the "play" button to execute the cell. The `qsharp` pip package will be installed.
 
-![image](https://github.com/microsoft/qsharp/assets/16928427/1e34162f-f45e-4eee-912c-14266f7c690f)
+![image](https://github.com/microsoft/qsharp/assets/10567287/685b2440-089c-4c5e-bd09-d56fc5595bfd)
 
 In the next cell, you can import the package you just installed by running:
 
