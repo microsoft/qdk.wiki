@@ -90,7 +90,7 @@ The new QDK produces QIR by generating the textual representation of LLVM (.ll) 
 
 The new QDK is currently limited to QIR generation for programs compatible with the [QIR Base Profile](https://github.com/qir-alliance/qir-spec/blob/main/specification/under_development/profiles/Base_Profile.md). When Base Profile compilation is configured, the compiler and/or VSCode extension will produce errors for patterns that are not compatible with the target. The compiler can also conditionally skip compilation of items that have attributes indicating they are specific to particular compilation targets:
 ```qsharp
-@Config(Full)
+@Config(Unrestricted)
 function ResultAsBool(input : Result) : Bool {
     input == One
 }
