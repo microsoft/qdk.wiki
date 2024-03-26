@@ -6,3 +6,4 @@
 * [[Working with Jupyter Notebooks]]
 * [[Submitting jobs to Azure Quantum]]
 * [[Differences from the previous QDK]]
+* [[Circuit Diagrams from Q# Code]]
