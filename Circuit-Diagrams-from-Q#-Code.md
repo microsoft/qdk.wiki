@@ -56,9 +56,9 @@ Refer to [circuits.ipynb](../blob/main/samples/notebooks/circuits.ipynb) for a w
 
 ## Conditions that affect circuit synthesis
 
-## Measurement result comparisons
+### Measurement result comparisons
 
-## Target profile
+### Target profile
 
 The currently selected target profile (set using `qsharp.init()` in Python, and the status bar icon in VS Code) influences how the circuit is synthesized. 
 
@@ -81,11 +81,13 @@ Since Base Profile targets do not allow qubit reuse after measurement, the measu
 1. Target profile
 2. Measurement results, simulator
 
-### I do not see the Circuit code lens for an operation in my code.
+### I don't see the Circuit code lens for an operation in my code.
 
 1. Needs to take qubit arguments
 2. Cannot be internal
 
-### An operation circuit fails because of the register width
+### Circuit synthesis for a specific operation fails
 
-Register width is 2 and this cannot be changed.
+When an operation takes a `Qubit[]` argument, circuit synthesis assumes an array length of 2. It's possible that a specific operation makes assumptions about array length that simply doesn't work in this scenario. (e.g. ``Fact(Length(logicalQubit) == 3, "`logicalQubit` must be length 3");``) Circuits can't be generated for such operations.
+
+As an alternative, you can call this operation from your entry point with the appropriate array length, and synthesize a circuit for the whole program, or in Python, you can declare an operation that calls this one with the appropriate register width, and synthesize a circuit for that operation instead.
