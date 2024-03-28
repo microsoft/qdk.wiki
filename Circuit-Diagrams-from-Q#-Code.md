@@ -58,6 +58,23 @@ Refer to [circuits.ipynb](../blob/main/samples/notebooks/circuits.ipynb) for a w
 
 ### Measurement result comparisons
 
+Circuit synthesis works by executing all the classical logic within a Q# program and tracing any qubits that have been allocated or gates that have been applied. Loops (e.g. `for`) and conditionals (`if`) are supported as long as they only deal with classical values.
+
+Programs that contain loops and conditional expressions are tricker to represent with a circuit diagram. An expression like
+
+```qsharp
+if (M(q) == One) {
+   X(q)
+}
+```
+
+cannot be easily represented with a circuit diagram since the gates are conditional on a measurement result. As such, attempting to show the circuit diagram for such a program will yield an "unsupported" error.
+
+
+
+One way to work around this restriction is to run the program in the simulator, and show the resulting circuit for that run. The difference between this and circuit synthesis is that this only captures the measurement outcome, and the consequent gate applications, for that single simulation. In this example, if the measurement outcome is `Zero`, we don't see the `X` gate in the diagram. Another run of the simulation may show a slightly different circuit.
+
+
 ### Target profile
 
 The currently selected target profile (set using `qsharp.init()` in Python, and the status bar icon in VS Code) influences how the circuit is synthesized. 
@@ -78,8 +95,9 @@ Since Base Profile targets do not allow qubit reuse after measurement, the measu
 
 ### I'm getting different circuit diagrams for the same program.
 
-1. Target profile
+1. Target profile decompositions
 2. Measurement results, simulator
+3. Base profile, conditional compilation & simulator
 
 ### I don't see the Circuit code lens for an operation in my code.
 
