@@ -60,7 +60,7 @@ Refer to [circuits.ipynb](../blob/main/samples/notebooks/circuits.ipynb) for a w
 
 Circuit synthesis works by executing all the classical logic within a Q# program and tracing any qubits that have been allocated or gates that have been applied. Loops (e.g. `for`) and conditionals (`if`) are supported as long as they only deal with classical values.
 
-Programs that contain loops and conditional expressions are tricker to represent with a circuit diagram. An expression like
+However, programs that contain loops and conditional expressions that use qubit measurement results are trickier to represent with a circuit diagram. An expression like
 
 ```qsharp
 if (M(q) == One) {
@@ -68,7 +68,7 @@ if (M(q) == One) {
 }
 ```
 
-cannot be easily represented with a circuit diagram since the gates are conditional on a measurement result. As such, attempting to show the circuit diagram for such a program will yield an "unsupported" error.
+cannot be represent with a straightforward circuit diagram since the gates are conditional on a measurement result. As such, attempting to show the circuit diagram for such a program will yield an "unsupported" error.
 
 
 
@@ -95,14 +95,14 @@ Since Base Profile targets do not allow qubit reuse after measurement, the measu
 
 ### I'm getting different circuit diagrams for the same program.
 
-1. Target profile decompositions
-2. Measurement results, simulator
-3. Base profile, conditional compilation & simulator
+1. Target profile: Depending on the target chosen, the same program can synthesize to different circuits (see "Target profile" section above).
+2. Result comparisons: If the program contains any conditionals that depend on measurement results, each run of the simulation may yield a different result (See "Measurement result comparison" section above)
+3. Gate decomposition: When the target is set to "QIR: Base", synthesizing a circuit for the program ("Show Circuit" command) and showing the circuit for a simulator run ("Run file and show circuit") may yield different results. This is because gate decompositions are not applied when running under the simulator, to represent the behavior of the simulator. However during circuit synthesis these decompositions will be applied (see "Target profile" section).
 
 ### I don't see the Circuit code lens for an operation in my code.
 
-1. Needs to take qubit arguments
-2. Cannot be internal
+1. Only operations that take `Qubit` or `Qubit[]` arguments show the "Circuit" code lens. If your operation takes no arguments, any classical arguments, or qubit tuple arguments, directly synthesizing a circuit for them is not supported.
+2. `internal` operations aren't supported (you can remove the `internal` keyword to enable the circuit).
 
 ### Circuit synthesis for a specific operation fails
 
