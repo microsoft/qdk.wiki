@@ -1,6 +1,6 @@
 # Circuit Diagrams from Q# Code
 
-The QDK VS Code extension and `qsharp` Python package both provide the ability to synthesize circuit diagrams from Q# code.
+The QDK VS Code extension and `qsharp` Python package both provide the ability to create circuit diagrams from Q# code.
 
 These diagrams capture the quantum operations (gates) that have been applied during the execution of the program.
 
@@ -8,17 +8,18 @@ These diagrams capture the quantum operations (gates) that have been applied dur
 
 ### Circuit diagram for a Q# program
 
-You can use the "Circuit" code lens to synthesize a circuit diagram for a Q# program.
+You can use the "Circuit" code lens to show a circuit diagram for a Q# program.
 
 ![image](https://github.com/microsoft/qsharp/assets/16928427/d9fe15f0-fc80-48aa-a316-5f9dcd6923e4)
 
 Clicking on this code lens will cause a panel titled "Q# Circuit" to open up.
 
-![image](https://github.com/microsoft/qsharp/assets/16928427/c61cb9f1-596d-432c-9654-4681901a9214)
+![image](image.png)
+
 
 ### Circuit diagrams for operations
 
-In addition to showing the circuit for the whole program, you can also synthesize circuits for individual operations that are declared in your code.
+In addition to showing the circuit for the whole program, you can also show the circuit for an individual operation that is declared in your code.
 
 As long as the operation only takes parameters of type `Qubit` or `Qubit[]`, a circuit can be generated for it. 
 
@@ -28,9 +29,9 @@ In the editor, look for a Circuit code lens above the operation.
 
 Clicking on this code lens will show the circuit diagram for only that operation.
 
-![image](https://github.com/microsoft/qsharp/assets/16928427/d49f6d6a-8a8e-4847-bbe3-1ad3ab4e32d3)
+![image](image-1.png)
 
-Note that this operation takes an array of qubits (`Qubit[]`). Circuit synthesis will assume a length of 2 for qubit array arguments.
+Note that this operation takes an array of qubits (`Qubit[]`). Circuit generation will assume a length of 2 for qubit array arguments.
 
 ### Circuit diagrams while debugging
 
@@ -46,7 +47,7 @@ In the Run and Debug view, expand "Quantum Circuit" under the Variables pane.
 
 The current quantum circuit will be shown in the Q# Circuit pane.
 
-![image](https://github.com/microsoft/qsharp/assets/16928427/3631c24e-8841-43bd-80b4-ef5e9a757f90)
+![image](image-2.png)
 
 This circuit diagram represents the _current_ state of the simulator, i.e. the gates that have been applied up until the current point of execution.
 
@@ -54,26 +55,36 @@ This circuit diagram represents the _current_ state of the simulator, i.e. the g
 
 Refer to [circuits.ipynb](../blob/main/samples/notebooks/circuits.ipynb) for a walkthrough of circuit diagrams in Python. (Note that the GitHub web viewer does not display the circuit images in this notebook. Open the notebook in VS Code or Jupyter to display the circuits).
 
-## Conditions that affect circuit synthesis
+## Conditions that affect circuit diagrams
 
-### Measurement result comparisons
+### Dynamic circuits
+
+Dynamic circuits are circuits that change based on the outcome of a measurement.
 
 Circuit synthesis works by executing all the classical logic within a Q# program and tracing any qubits that have been allocated or gates that have been applied. Loops (e.g. `for`) and conditionals (`if`) are supported as long as they only deal with classical values.
 
 However, programs that contain loops and conditional expressions that use qubit measurement results are trickier to represent with a circuit diagram. An expression like
 
 ```qsharp
+H(q);
 if (M(q) == One) {
    X(q)
 }
 ```
 
-cannot be represent with a straightforward circuit diagram since the gates are conditional on a measurement result. As such, attempting to show the circuit diagram for such a program will yield an "unsupported" error.
+cannot be represented with a straightforward circuit diagram, since the gates are conditional on a measurement result. Such a circuit is called a _dynamic_ circuit.
 
+Circuit diagrams can be generated for dynamic circuits by running the program in the quantum simulator, and tracing the gates as they are applied. This is called _trace_ mode, as the qubits and gates are being traced as simulation is being performed.
 
+The downside of traced circuits is that they only capture the measurement outcome, and the consequent gate applications, for a single simulation.
 
-One way to work around this restriction is to run the program in the simulator, and show the resulting circuit for that run. The difference between this and circuit synthesis is that this only captures the measurement outcome, and the consequent gate applications, for that single simulation. In this example, if the measurement outcome is `Zero`, we don't see the `X` gate in the diagram. Another run of the simulation may show a slightly different circuit.
+In the above example, if the measurement outcome is `One`, there is an `X` gate in the diagram.
 
+![Sample.ResetIfOne where the measurement outcome is one](image-5.png)
+
+Another run of the simulation may yield a measurement outcome of `Zero`, and now we don't see the `X` gate in the diagram. 
+
+![Sample.ResetIfOne where the measurement outcome is zero](image-6.png)
 
 ### Target profile
 
@@ -95,8 +106,8 @@ Since Base Profile targets do not allow qubit reuse after measurement, the measu
 
 ### I'm getting different circuit diagrams for the same program.
 
-1. Target profile: Depending on the target chosen, the same program can synthesize to different circuits (see "Target profile" section above).
-2. Result comparisons: If the program contains any conditionals that depend on measurement results, each run of the simulation may yield a different result (See "Measurement result comparison" section above)
+1. Target profile: Depending on the target chosen, the same program can synthesize to different circuits (see "Target profile" section).
+2. Result comparisons: If the program contains any conditionals that depend on measurement results, each run of the simulation may yield a different result (see "Dynamic circuits" section).
 3. Gate decomposition: When the target is set to "QIR: Base", synthesizing a circuit for the program ("Show Circuit" command) and showing the circuit for a simulator run ("Run file and show circuit") may yield different results. This is because gate decompositions are not applied when running under the simulator, to represent the behavior of the simulator. However during circuit synthesis these decompositions will be applied (see "Target profile" section).
 
 ### I don't see the Circuit code lens for an operation in my code.
