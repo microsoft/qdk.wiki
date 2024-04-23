@@ -14,8 +14,7 @@ You can use the "Circuit" code lens to show a circuit diagram for a Q# program.
 
 Clicking on this code lens will cause a panel titled "Q# Circuit" to open up.
 
-![image](image.png)
-
+![image](https://github.com/microsoft/qsharp/assets/16928427/5ab05d68-f1fb-4f4c-91ae-d7bd336ceaba)
 
 ### Circuit diagrams for operations
 
@@ -29,7 +28,7 @@ In the editor, look for a Circuit code lens above the operation.
 
 Clicking on this code lens will show the circuit diagram for only that operation.
 
-![image](image-1.png)
+![image-1](https://github.com/microsoft/qsharp/assets/16928427/9c04fe43-c272-4954-85ce-d9a08c18a953)
 
 Note that this operation takes an array of qubits (`Qubit[]`). Circuit generation will assume a length of 2 for qubit array arguments.
 
@@ -47,7 +46,7 @@ In the Run and Debug view, expand "Quantum Circuit" under the Variables pane.
 
 The current quantum circuit will be shown in the Q# Circuit pane.
 
-![image](image-2.png)
+![image-2](https://github.com/microsoft/qsharp/assets/16928427/e7d419c1-5025-4cd2-97e6-6874e7bad0d4)
 
 This circuit diagram represents the _current_ state of the simulator, i.e. the gates that have been applied up until the current point of execution.
 
@@ -80,11 +79,11 @@ The downside of traced circuits is that they only capture the measurement outcom
 
 In the above example, if the measurement outcome is `One`, there is an `X` gate in the diagram.
 
-![Sample.ResetIfOne where the measurement outcome is one](image-5.png)
+![image-5](https://github.com/microsoft/qsharp/assets/16928427/92a554b7-127e-4ca8-8e50-79c2bf694384)
 
 Another run of the simulation may yield a measurement outcome of `Zero`, and now we don't see the `X` gate in the diagram. 
 
-![Sample.ResetIfOne where the measurement outcome is zero](image-6.png)
+![image-6](https://github.com/microsoft/qsharp/assets/16928427/c6554b66-72a5-442d-8649-d282b921b18d)
 
 ### Target profile
 
