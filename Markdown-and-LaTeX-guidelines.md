@@ -73,4 +73,11 @@ is used compared to just using the `|` character.
 See the prior example. The `\ket`, `\bra`, and `\braket` macros are well supported and should be preferred over
 "hand authoring" via `\rangle` etc.
 
+### Transpose and Adjoint symbols
+
+Use a superscript sans-serif `T` for transpose, and superscript dagger for adjoint. For example with using a bold font for a matrix:
+
+`\mathbf{M}^\mathsf{T} \otimes \mathbf{M}^\dagger`
+
+<img width="321" alt="image" src="https://github.com/microsoft/qsharp/assets/993909/45e6f730-5c0e-4df2-ace8-30320ec8f578">
 
