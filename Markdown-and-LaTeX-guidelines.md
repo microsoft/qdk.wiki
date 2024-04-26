@@ -37,7 +37,7 @@ Alternatively, author and build your content, then view it locally in the Q# Pla
 
 ### Wrap words in text macro
 
-Without using the `\\text` macro, spacing can be odd. For example, `SWAP = [ \dots ]` renders as:
+Without using the `\text` macro, spacing can be odd. For example, `SWAP = [ \dots ]` renders as:
 
 <img width="190" alt="image" src="https://github.com/microsoft/qsharp/assets/993909/24fd34e0-fb66-4697-ac81-ca3211da3141">
 
