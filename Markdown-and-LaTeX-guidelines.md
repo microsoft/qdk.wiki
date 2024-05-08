@@ -35,6 +35,22 @@ Alternatively, author and build your content, then view it locally in the Q# Pla
 
 ## Guidance
 
+### Take care with inline HTML
+
+HTML included in Markdown has some simple rules, but with some surprising implications if not familiar with them. These are summarized in the CommonMark spec in the section at <https://spec.commonmark.org/0.31.2/#html-blocks>, but some guidelines for simplicity.
+
+- __DONT__ include blank lines within inline HTML blocks. Per the `End condition:` rules in items 6 & 7 in the spec linked to above, this indicates the end of an HTML blocks.
+- Put the opening HTML tag on its own line. A surprising implication of bullet 6 in the linked to rules, is that `<div>Some content</div>` is parsed differently than `<span>Some content</span>` when included on one line (in a `div` and other block tags, the `Some content` is passed through as-is, whereas for other tags the content following a tag is parsed as Markdown).
+
+To summarize the above rules, write inline HTML similar to the below:
+
+    <span id='foo'>
+      If this content was on the same line as the above opening tag, it would be parsed as Markdown.
+      <!-- If this was a blank line, it would indicate the end of this HTML block -->
+    </span>
+
+    This is Markdown again, as it follows the first blank line after the opening HTML tag.
+
 ### Wrap words in text macro
 
 Without using the `\text` macro, spacing can be odd. For example, `SWAP = [ \dots ]` renders as:
