@@ -2,6 +2,7 @@ Quantum Intermediate Representation (QIR) is a program representation based on L
 
 QIR specifies different [profiles](https://github.com/qir-alliance/qir-spec/blob/main/specification/v0.1/7_Profiles.md) for different hardware capabilities. The Q# compiler can generate QIR that is compatible with the 'base' profile, which is limited to programs that can be represented as a sequence of operations. The compiler can also generate QIR that is compatible with the ['adaptive'](https://github.com/qir-alliance/qir-spec/pull/35) profile as an experimental feature. The 'adaptive' profile allows additional capabilities such as mid-circuit measurement, branching based on measurement results or performing classical integer computations at runtime.
 
+# Using experimental Adaptive Profile
 There are two settings that control the 'adaptive' profile QIR generation experimental feature:
 
 - Q# > Qir: Enable Adaptive Profile.
