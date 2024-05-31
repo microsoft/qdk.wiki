@@ -142,17 +142,68 @@ if res {
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicTuple`
 
+This indicates the program is using a tuple value that depends on a qubit measurement when the configured target profile does not support tuple variables. For example, the following code uses a dynamic tuple:
+
+```qsharp
+use q = Qubit();
+let tuple = if M(q) == One { (1, false) } else { (2, true) };
+```
+
+The use of dynamic tuple values cannot be included in a program compiled for a target that does not support tuple variables.
+
 ### Use of Dynamic Big Integer
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicBigInt`
+
+This indicates the program is using `BigInt` values that depend on qubit measurement when the configured target profile does not support `BigInt` variables. For example, the following code calculates a dynamic `BigInt`:
+
+```qsharp
+mutable x = 0L;
+use qs = Qubit[3];
+for q in qs {
+    H(q);
+    if M(q) == One {
+        set x += 1L;
+    }
+}
+```
+
+The use of `BigInt` computation that depends on measurement results cannot be included in a program compiled for a target that does not support `BigInt` variables and computation.
 
 ### Use of Dynamic String
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicString`
 
+This indicates the program is using a string value that depends on qubit measurement when the configured target profile does not support string variables. A dynamic string could come from a choice between static strings that depends on a dynamic variable:
+
+```qsharp
+use q = Qubit();
+let str = if M(q) == One { "One" } else { "Zero" };
+```
+
+or it can come from an interpolated string where dynamic values are evaluated into the resulting string:
+
+```qsharp
+use q = Qubit();
+let val = if M(q) == One { 1 } else { 0 };
+let str = $"Measured: {val}";
+```
+
+The use of strings whose value depends on measurement results cannot be included in a program compiled for a target that does not support string variables.
+
 ### Use of Dynamic Exponent
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicExponent`
+
+This indicates the program is requires an exponentiation where the exponent or power is depends on a measurement result when the configured target profile does not support backward branching or loops. This typically occurs when the target does not support the adaptive profile with the backward branching extension. When the right-hand side of the exponent operator `^` is statically known at compile time and the left-hand side is a supported dynamic variable type, the exponentiation can be reduced to a fixed number of multiplications. A dynamic right-hand side cannot be reduced this way, as in this example:
+
+```qsharp
+use q = Qubit();
+let pow = if M(q) == One { 2 } else { 3 };
+let val = 2 ^ pow;
+```
+
+The use of exponents whose value depends on measurement results cannot be included in a program compiled for a target that does not support backward branching.
 
 ### Use of Dynamically-Sized Array
 
