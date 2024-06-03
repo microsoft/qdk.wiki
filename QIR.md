@@ -195,7 +195,7 @@ The use of strings whose value depends on measurement results cannot be included
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicExponent`
 
-This indicates the program is requires an exponentiation where the exponent or power is depends on a measurement result when the configured target profile does not support backward branching or loops. This typically occurs when the target does not support the adaptive profile with the backward branching extension. When the right-hand side of the exponent operator `^` is statically known at compile time and the left-hand side is a supported dynamic variable type, the exponentiation can be reduced to a fixed number of multiplications. A dynamic right-hand side cannot be reduced this way, as in this example:
+This indicates the program requires an exponentiation where the exponent or power is depends on a measurement result when the configured target profile does not support backward branching or loops. This typically occurs when the target does not support the adaptive profile with the backward branching extension. When the right-hand side of the exponent operator `^` is statically known at compile time and the left-hand side is a supported dynamic variable type, the exponentiation can be reduced to a fixed number of multiplications. A dynamic right-hand side cannot be reduced this way, as in this example:
 
 ```qsharp
 use q = Qubit();
@@ -209,17 +209,77 @@ The use of exponents whose value depends on measurement results cannot be includ
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicallSizedArray`
 
+This indicates the program uses an array whose size or contents at specific indices depend on a measurement result when the configured target profile does not support array variables. For targets without array support, array variables are eliminated by compilation to produce distinct variables for each array index. If the size or variables at each index of the array cannot be statically determined at compile time the program requires the use of an array variable. For example, the follow code uses an array whose size is dependent on a measurement result:
+
+```qsharp
+use q = Qubit();
+mutable arr = [1, 2];
+if M(q) == One {
+    set arr += [3];
+}
+```
+
+In some cases, even if the size of the array stays the same but an expression conditioned on a measurement changes the value of one of the indices, the compiler can no longer statically determine which index corresponds to which variable. For example:
+
+```qsharp
+use q = Qubit();
+mutable arr = [0, 0];
+if M(q) == One {
+    set arr w/= 0 <- 1;
+}
+```
+
+The use of arrays whose size or specific contents depend on a measurement result cannot be included in a program compiled for a target that does not support array variables.
+
 ### Use of Dynamic User-Defined Type
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicUdt`
+
+This indicates that the program uses a user-defined type or UDT whose contents depend on a measurement result when the configured target profile does not support struct variables. For targets without struct support, user-defined types are eliminated by compilation to produce distinct variables for each type field. If the contents of the fields cannot be statically determined at compile time the program requires the use of struct variables. For example, the follow code uses a UDT whose contents depend on a measurement result:
+
+```qsharp
+newtype Pair = (Left : Int, Right : Int);
+use q = Qubit();
+mutable pair = Pair(0, 0);
+if M(q) == One {
+    set pair w/= Left <- 1;
+}
+```
+
+The use of UDTs whose specific contents depend on a measurement result cannot be included in a program compiled for a target that does not support struct variables.
 
 ### Use of Dynamic Function
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicArrowFunction`
 
+This indicates that the program uses a function variable whose value is dependent on a measurement result when the configured target profile does not support function variables. For targets without function variable support the specific function called in each call expression must be known at compile time. For example, the following code uses a function whose value depends on a measurement result:
+
+```qsharp
+open Microsoft.Quantum.Math;
+use q = Qubit();
+mutable f = Cos;
+if M(q) == One {
+    set f = Sin;
+}
+```
+
+The use of function variables whose value depends on a measurement result cannot be included in a program compiled for a target that does not support function variables.
+
 ### Use of Dynamic Operation
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicArrowOperation`
+
+This indicates that the program uses an operation variable whose value is dependent on a measurement result when the configured target profile does not support operation variables. For targets without operation variable support the specific operation called in each call expression must be known at compile time. For example, the following code uses an operation whose value depends on a measurement result:
+
+```qsharp
+use q = Qubit();
+mutable op = I;
+if M(q) == One {
+    set op = X;
+}
+```
+
+The use of operation variables whose value depends on a measurement result cannot be included in a program compiled for a target that does not support operation variables.
 
 ### Call to Cyclic Function with Dynamic Argument
 
