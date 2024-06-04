@@ -32,7 +32,7 @@ The comparison of a measurement result to the literals `One`, `Zero`, or to anot
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicInt`
 
-This indicates the program is using integer values that depend on qubit measurement when the configured target profile does not support integer variables. This can happen when compiling against target profiles that do not support the adaptive profile with the integer computation extension. For example, the following code calculates a dynamic integer:
+This indicates the program is using integer values that depend on qubit measurement when the configured target profile does not support integer variables. This can happen when compiling against target profiles that do not support the Adaptive Profile with the integer computation extension. For example, the following code calculates a dynamic integer:
 
 ```qsharp
 mutable x = 0;
@@ -45,7 +45,7 @@ for q in qs {
 }
 ```
 
-The use of integer computation that depends on measurement results cannot be included in a program compiled for a target that does not support integer variables and computation.
+The use of integer computation that depends on measurement results cannot be included in a program compiled for a target profile that does not support integer variables and computation.
 
 ### Use of Dynamic Pauli
 
@@ -59,7 +59,7 @@ let p = if M(q) == One { PauliX } else { PauliI };
 R(p, 3.14, q);
 ```
 
-The use of `Pauli` variables whose value depends on a measurement result cannot be included in a program compiled for a target that does not support `Pauli` variables.
+The use of `Pauli` variables whose value depends on a measurement result cannot be included in a program compiled for a target profile that does not support `Pauli` variables.
 
 ### Use of Dynamic Range
 
@@ -80,13 +80,13 @@ use q = Qubit();
 let range = if M(q) == One { 0..1 } else { 0..2 };
 ```
 
-The use of `Range` variables whose value depends on a measurement result cannot be included in a program compiled for a target that does not support `Range` variables.
+The use of `Range` variables whose value depends on a measurement result cannot be included in a program compiled for a target profile that does not support `Range` variables.
 
 ### Use of Dynamic Double
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicDouble`
 
-This indicates the program is using floating point values that depend on qubit measurement when the configured target profile does not support floating point variables. This can happen when compiling against target profiles that do not support the adaptive profile with the floating point computation extension. For example, the following code calculates a dynamic `Double`:
+This indicates the program is using floating point values that depend on qubit measurement when the configured target profile does not support floating point variables. This can happen when compiling against target profiles that do not support the Adaptive Profile with the floating point computation extension. For example, the following code calculates a dynamic `Double`:
 
 ```qsharp
 mutable x = 0.0;
@@ -99,7 +99,7 @@ for q in qs {
 }
 ```
 
-The use of floating point computation that depends on measurement results cannot be included in a program compiled for a target that does not support floating point variables and computation.
+The use of floating point computation that depends on measurement results cannot be included in a program compiled for a target profile that does not support floating point variables and computation.
 
 ### Use of Dynamic Qubit
 
@@ -112,7 +112,7 @@ use (q0, q1, q2) = (Qubit(), Qubit(), Qubit());
 let chosen_q = if M(q0) == One { q1 } else { q2 };
 ```
 
-The use of dynamic qubit identifiers cannot be included in a program compiled for a target that only supports static qubit identifiers.
+The use of dynamic qubit identifiers cannot be included in a program compiled for a target profile that only supports static qubit identifiers.
 
 ### Use of Dynamic Result
 
@@ -128,7 +128,7 @@ if res == One {
 }
 ```
 
-The use of dynamic result identifiers cannot be included in a program compiled for a target that only supports static result identifiers. If the configured target profile supports dynamic Boolean or integer values, try using those instead. For example:
+The use of dynamic result identifiers cannot be included in a program compiled for a target profile that only supports static result identifiers. If the configured target profile supports dynamic Boolean or integer values, try using those instead. For example:
 
 ```qsharp
 use q = Qubit();
@@ -149,7 +149,7 @@ use q = Qubit();
 let tuple = if M(q) == One { (1, false) } else { (2, true) };
 ```
 
-The use of dynamic tuple values cannot be included in a program compiled for a target that does not support tuple variables.
+The use of dynamic tuple values cannot be included in a program compiled for a target profile that does not support tuple variables.
 
 ### Use of Dynamic Big Integer
 
@@ -168,7 +168,7 @@ for q in qs {
 }
 ```
 
-The use of `BigInt` computation that depends on measurement results cannot be included in a program compiled for a target that does not support `BigInt` variables and computation.
+The use of `BigInt` computation that depends on measurement results cannot be included in a program compiled for a target profile that does not support `BigInt` variables and computation.
 
 ### Use of Dynamic String
 
@@ -189,13 +189,13 @@ let val = if M(q) == One { 1 } else { 0 };
 let str = $"Measured: {val}";
 ```
 
-The use of strings whose value depends on measurement results cannot be included in a program compiled for a target that does not support string variables.
+The use of strings whose value depends on measurement results cannot be included in a program compiled for a target profile that does not support string variables.
 
 ### Use of Dynamic Exponent
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicExponent`
 
-This indicates the program requires an exponentiation where the exponent or power is depends on a measurement result when the configured target profile does not support backward branching or loops. This typically occurs when the target does not support the adaptive profile with the backward branching extension. When the right-hand side of the exponent operator `^` is statically known at compile time and the left-hand side is a supported dynamic variable type, the exponentiation can be reduced to a fixed number of multiplications. A dynamic right-hand side cannot be reduced this way, as in this example:
+This indicates the program requires an exponentiation where the exponent or power is depends on a measurement result when the configured target profile does not support backward branching or loops. This typically occurs when the target does not support the Adaptive Profile with the backward branching extension. When the right-hand side of the exponent operator `^` is statically known at compile time and the left-hand side is a supported dynamic variable type, the exponentiation can be reduced to a fixed number of multiplications. A dynamic right-hand side cannot be reduced this way, as in this example:
 
 ```qsharp
 use q = Qubit();
@@ -203,7 +203,7 @@ let pow = if M(q) == One { 2 } else { 3 };
 let val = 2 ^ pow;
 ```
 
-The use of exponents whose value depends on measurement results cannot be included in a program compiled for a target that does not support backward branching.
+The use of exponents whose value depends on measurement results cannot be included in a program compiled for a target profile that does not support backward branching.
 
 ### Use of Dynamically-Sized Array
 
@@ -229,7 +229,7 @@ if M(q) == One {
 }
 ```
 
-The use of arrays whose size or specific contents depend on a measurement result cannot be included in a program compiled for a target that does not support array variables.
+The use of arrays whose size or specific contents depend on a measurement result cannot be included in a program compiled for a target profile that does not support array variables.
 
 ### Use of Dynamic User-Defined Type
 
@@ -246,7 +246,7 @@ if M(q) == One {
 }
 ```
 
-The use of UDTs whose specific contents depend on a measurement result cannot be included in a program compiled for a target that does not support struct variables.
+The use of UDTs whose specific contents depend on a measurement result cannot be included in a program compiled for a target profile that does not support struct variables.
 
 ### Use of Dynamic Function
 
@@ -263,7 +263,7 @@ if M(q) == One {
 }
 ```
 
-The use of function variables whose value depends on a measurement result cannot be included in a program compiled for a target that does not support function variables.
+The use of function variables whose value depends on a measurement result cannot be included in a program compiled for a target profile that does not support function variables.
 
 ### Use of Dynamic Operation
 
@@ -279,13 +279,13 @@ if M(q) == One {
 }
 ```
 
-The use of operation variables whose value depends on a measurement result cannot be included in a program compiled for a target that does not support operation variables.
+The use of operation variables whose value depends on a measurement result cannot be included in a program compiled for a target profile that does not support operation variables.
 
 ### Call to Cyclic Function with Dynamic Argument
 
 Code: `Qsc.CapabilitiesCk.CallToCyclicFunctionWithDynamicArg`
 
-This indicates that the program uses a call to a function that was detected as potentially cyclic with one or more arguments that depend on a measurement result when the configured target profile does not support multiple declared functions. When compiling for a target that does not support multiple declared functions, each invocation of a function needs to be inlined into the single entry point function provided to the target. A function that is part of a cycle and is passed an argument that is dynamic at runtime cannot be fully inlined and requires the use of a function definition that can be invoked at runtime. For example, the following code produces this error because it passes a dynamic value to a cyclic function:
+This indicates that the program uses a call to a function that was detected as potentially cyclic with one or more arguments that depend on a measurement result when the configured target profile does not support multiple declared functions. When compiling for a target profile that does not support multiple declared functions, each invocation of a function needs to be inlined into the single entry point function provided to the target. A function that is part of a cycle and is passed an argument that is dynamic at runtime cannot be fully inlined and requires the use of a function definition that can be invoked at runtime. For example, the following code produces this error because it passes a dynamic value to a cyclic function:
 
 ```qsharp
 function CountDown(i : Int) : Int {
@@ -317,13 +317,13 @@ CountDown(i);
 
 It is worth noting that this analysis does not guarantee that the recursion terminates; if a cyclic function is invoked with a value that causes an infinite recursiion QIR code generation can hang or run out of memory.
 
-The use of cyclic functions called with arguments that depend on measurement results cannot be included on in a program compiled for a target that does not support multiple declared functions.
+The use of cyclic functions called with arguments that depend on measurement results cannot be included on in a program compiled for a target profile that does not support multiple declared functions.
 
 ### Cyclic Operation Definition
 
 Code: `Qsc.CapabilitiesCk.CyclicOperationSpec`
 
-This indicates that the program defines an operation with a specialization that includes a call cycle when compiling for a target that does not support operation variables. When this kind of cycle exists, compile time analysis cannot determine the properties of the operation and assumes it will need to be emitted as a dynamic dispatch in the QIR code generated. For example, this can happen when the body speciliazation calls into itself:
+This indicates that the program defines an operation with a specialization that includes a call cycle when compiling for a target profile that does not support operation variables. When this kind of cycle exists, compile time analysis cannot determine the properties of the operation and assumes it will need to be emitted as a dynamic dispatch in the QIR code generated. For example, this can happen when the body speciliazation calls into itself:
 
 ```qsharp
 operation CyclicBody() : Unit {
@@ -331,44 +331,124 @@ operation CyclicBody() : Unit {
 }
 ```
 
-The use of cyclic operation definitions cannot be included in a program compiled for a target that does not support operation variables.
+The use of cyclic operation definitions cannot be included in a program compiled for a target profile that does not support operation variables.
 
 ### Call to Cyclic Operation
 
 Code: `Qsc.CapabilitiesCk.CallToCyclicOperation
 
+This indicates a program includes a call to an operation that has been defined with a call cycle when compiling for a target profile that does not support operation variables. This is distinct from the `Qsc.CapabilitiesCk.CyclicOperationSpec` since this is the error that appears at the call site rather than at the definition. For example, the following generates both errors because it both defines and calls a cyclic operation:
+
+```qsharp
+operation CyclicBody() : Unit {
+    CyclicBody();
+}
+
+CyclicBody();
+```
+
+The use of calls to an operation with a cyclic definition cannot be included in a program compiled for a target profile that does not support operation variables.
+
 ### Call to Dynamic Callee
 
 Code: `Qsc.CapabilitiesCk.CallToDynamicCallee`
+
+This indicates the program includes a call to a function or operation whose resolution depends on a measurement result when compiling for a target profile that does not support function or operation variables. This is distinct from both `Qsc.CapabilitiesCk.UseOfDynamicArrowFunction` and `Qsc.CapabilitiesCk.UseOfDynamicArrowOperation` since this is the error that appears at the call site rather than the declaration or update of a variable. For example, the following generates both errors because it both creates a dynamic callable varaible and calls it:
+
+```qsharp
+open Microsoft.Quantum.Math;
+use q = Qubit();
+let fn = M(q) == One ? Cos | Sin;
+fn(3.14);
+```
+
+The use of calls to functions or operations whose resolution depends on measurement result cannot be included in a program compiled for a target profile that does not support operation variables.
 
 ### Measurement Within a Dynamic Scope
 
 Code: `Qsc.CapabilitiesCk.MeasurementWithinDynamicScope`
 
+This indicates that the program includes a qubit measurement that may or may not occur dependent on a previous measurement when compiling for a target profile that does not support adaptive execution. This typically occurs when compiling for the Base Profile, which requires all measurements to be deferred to the end of execution and cannot support measurements that are not known to deterministically occur when analyzed at compile time. For example, the follow code will produce this error since it uses a measurement that can be skipped based on another measurement:
+
+```qsharp
+use q = Qubit();
+if M(q) == One {
+    let r = M(q);
+}
+```
+
+The use of qubit measurements that depend on another measurement result cannot be included in a program compiled for a target profile that does not support adaptive execution.
+
 ### Use of Dynamic Array Index
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicIndex`
 
+This indicates that the program uses an index into an array that depends on a measurement result when compiling for a target profile that does not support array variables. For targets without array support, array variables are eliminated by compilation to produce distinct variables for each array index accessed. If the array index cannot be statically determined at compile time the program requires the use of an array variable. For example, the following program uses an array index that depends on a measurement result:
+
+```qsharp
+use q = Qubit();
+let arr = [5, 7];
+let idx = if M(q) == One { 1 } else { 0 };
+let val = arr[idx];
+```
+
+The use of an integer that depends on a measurement result in an array index cannot be included in a program compiled for a target profile that does not support array variables.
+
 ### Return Within a Dynamic Scope
 
-Code: `Qsc.CapabilitiesCk.ReturnWithinDynamicScope
+Code: `Qsc.CapabilitiesCk.ReturnWithinDynamicScope`
+
+This indicates that the program uses a return from a function or operation that may be conditionally skipped based on a measurement result when compiling for a target profile that does not support adaptive execution. This typically occurs when compiling for the Base Profile, which requires all measurements to be deferred to the end of execution and cannot support control flow that changes at runtime based on measurement results. For example, the following code performs an early return based on a measurement result:
+
+```qsharp
+operation Main() : Result {
+    use q = Qubit();
+    for _ in 1..10 {
+        if M(q) == One {
+            return One;
+        }
+    }
+    return Zero;
+}
+```
+
+The use of returns that may be conditionally skipped based on a measurement result cannot be included in a program compiled for a target profile that does not support adaptive execution.
 
 ### Loop with Dynamic Condition
 
 Code: `Qsc.CapabilitiesCk.LoopWithDynamicCondition`
 
+This indicates that the program uses a loop whose termination condition depends on a measurement result when compiling for a target profile that does not support backward branching or loops. This typically occurs when compiling for the Adaptive Profile without the backward branching extension. When backward branching is not supported, each loop in the program must be statically unrolled into a repetition of instructions. A dynamic loop cannot be unrolled in this way and requires backward branching at runtime. For example, the following code uses a dynamic loop condition:
+
+```qsharp
+use q = Qubit();
+repeat {
+    H(q);
+} until M(q) == One;
+```
+
+The use of loops with a termination condition that depends on a measurement result cannot be included in a program compiled for a target profile that does not support backward branching.
+
 ### Use of Bool Output
 
 Code: `Qsc.CapabilitiesCk.UseOfBoolOutput`
+
+This indicates that the program uses an entry callable or expression that has a `Bool` type as part of the output when compiling for a target profile that does not support Boolean variables. A type cannot be included in the output of a program unless the target profile includes support for variables of that type.
 
 ### Use of Double Output
 
 Code: `Qsc.CapabilitiesCk.UseOfDoubleOutput`
 
+This indicates that the program uses an entry callable or expression that has a `Double` type as part of the output when compiling for a target profile that does not support floating-point variables. A type cannot be included in the output of a program unless the target profile includes support for variables of that type.
+
 ### Use of Integer Output
 
 Code: `Qsc.CapabilitiesCk.UseOfIntOutput`
 
+This indicates that the program uses an entry callable or expression that has an `Int` type as part of the output when compiling for a target profile that does not support integer variables. A type cannot be included in the output of a program unless the target profile includes support for variables of that type.
+
 ### Use of Advanced Output
 
 Code: `Qsc.CapabilitiesCk.UseOfAdvancedOutput`
+
+This indicates that the program uses an entry callable or expression that has an unsupported type such as a `String` or user-defined type as part of the output when compiling for a target profile that does not support variables of that type. A type cannot be included in the output of a program unless the target profile includes support for variables of that type.
