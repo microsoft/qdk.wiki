@@ -285,9 +285,53 @@ The use of operation variables whose value depends on a measurement result canno
 
 Code: `Qsc.CapabilitiesCk.CallToCyclicFunctionWithDynamicArg`
 
+This indicates that the program uses a call to a function that was detected as potentially cyclic with one or more arguments that depend on a measurement result when the configured target profile does not support multiple declared functions. When compiling for a target that does not support multiple declared functions, each invocation of a function needs to be inlined into the single entry point function provided to the target. A function that is part of a cycle and is passed an argument that is dynamic at runtime cannot be fully inlined and requires the use of a function definition that can be invoked at runtime. For example, the following code produces this error because it passes a dynamic value to a cyclic function:
+
+```qsharp
+function CountDown(i : Int) : Int {
+    if i <= 0 {
+        return 0;
+    }
+    return CountDown(i - 1);
+}
+
+use q = Qubit();
+let i = if M(q) == One { 2 } else { 1 };
+CountDown(i);
+```
+
+If instead the cyclic function were given a static argument that does not depend on measurement results, the compiler can assume from that and the fact that Q# functions are pure functions (do not have side effects) that the recursive execution can be evaluated during code generation. For example, this code does not produce the error:
+
+```qsharp
+function CountDown(i : Int) : Int {
+    if i <= 0 {
+        return 0;
+    }
+    return CountDown(i - 1);
+}
+
+use q = Qubit();
+let i = 1;
+CountDown(i);
+```
+
+It is worth noting that this analysis does not guarantee that the recursion terminates; if a cyclic function is invoked with a value that causes an infinite recursiion QIR code generation can hang or run out of memory.
+
+The use of cyclic functions called with arguments that depend on measurement results cannot be included on in a program compiled for a target that does not support multiple declared functions.
+
 ### Cyclic Operation Definition
 
 Code: `Qsc.CapabilitiesCk.CyclicOperationSpec`
+
+This indicates that the program defines an operation with a specialization that includes a call cycle when compiling for a target that does not support operation variables. When this kind of cycle exists, compile time analysis cannot determine the properties of the operation and assumes it will need to be emitted as a dynamic dispatch in the QIR code generated. For example, this can happen when the body speciliazation calls into itself:
+
+```qsharp
+operation CyclicBody() : Unit {
+    CyclicBody();
+}
+```
+
+The use of cyclic operation definitions cannot be included in a program compiled for a target that does not support operation variables.
 
 ### Call to Cyclic Operation
 
