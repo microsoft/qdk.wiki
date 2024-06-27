@@ -2,7 +2,7 @@
 
 In [Q# projects](https://github.com/microsoft/qsharp/wiki/Editing-Q%23-in-VS-Code#q-projects), the JSON manifest (`qsharp.json`) has an optional `languageFeatures` property, which is an array of opt-in configurations for the compiler. Features will come and go, and they are typically introduced as a means for users to preview a feature before it is stable. Currently, there is only one language feature: `v2-preview-syntax`. 
 
-Features are written to be compatible with each other. That is, no features will be mutually exclusive, and a package that depends on other packages does not need to know what features are enabled in those packages -- they will always be compatible with the user code. See [more details on the design of language features here](https://gist.github.com/sezna/19c7e3feacd997b5e9ae18e231d2eb0d).
+Features are written to be compatible with each other. That is, no features will be mutually exclusive, and a package that depends on other packages does not need to know what features are enabled in those packages -- they will always be compatible with the user code. See [more details on the design of language features here](https://github.com/microsoft/qsharp/issues/543#issuecomment-2195634666).
 
 ## `v2-preview-syntax`
 
