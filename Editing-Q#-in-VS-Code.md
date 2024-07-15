@@ -122,7 +122,7 @@ After following the steps in the above section, you'll be able to access items t
 }
 ```
 
-In this manifest file, we define an external dependency called `"SomeDependency"`. This external package will therefore show up under the namespace `SomeDependency`. To access an exported callable `Bar()` from `"SomeDependency"`, we can call it as such: `SomeDependency.Bar();`. To import all items from an external project, we can use a glob import: `import SomeDependency.*;`. This is analogous to the existing `open` syntax: `open SomeDependency;`.
+In this manifest file, we define an external dependency called `"SomeDependency"`. This external project will therefore show up under the namespace `SomeDependency`. To access an exported callable `Bar()` from `"SomeDependency"`, we can call it as such: `SomeDependency.Bar();`. To import all items from an external project, we can use a glob import: `import SomeDependency.*;`. This is analogous to the existing `open` syntax: `open SomeDependency;`.
 
 ### Import Statements
 
