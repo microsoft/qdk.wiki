@@ -1,4 +1,3 @@
-# Q# External Dependencies
 
 **This feature is currently only available in development builds.**
 
