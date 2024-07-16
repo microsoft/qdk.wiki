@@ -62,8 +62,8 @@ Import statements allow for either importing individual items, or glob-importing
 * `import Foo.Bar;`: imports a single item called `Bar` from the namespace `Foo`.
 * `import Foo.Bar as Foobar;`: imports a single item called `Bar` from the namespace `Foo`, but makes it accessible in the local scope as `Foobar`.
 * `import Foo.*;`: import all items from the namespace `Foo`.
-* `import Foo.* as F;` import the namespace `Foo` as `F`, items inside `Foo` are now accessible via `F`. For example, `Foo.Bar` is now accessible as `F.Bar`.
-* `import Foo.Bar, Foo.* as F, Foo.Bar as Foobar;`: imports can be combined into one line.
+* `import Foo as F;` import the namespace `Foo` as `F`, items inside `Foo` are now accessible via `F`. For example, `Foo.Bar` is now accessible as `F.Bar`.
+* `import Foo.Bar, Foo as F, Foo.Bar as Foobar;`: imports can be combined into one line.
 
 ## Defining Your Project's API
 
