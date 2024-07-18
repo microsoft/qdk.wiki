@@ -80,7 +80,17 @@ Any callable, type, or namespace can be exported for external usage. Consider th
 
 ```
 
-And consider the contents of `MathStuff.qs`:
+_Note: Any files included in the project **must** be listed in the `qsharp.json` file under `"files"`, so the above project's manifest file should look like this:_
+
+```json
+{
+  "author": "your name here",
+  "license": "your chosen license here",
+  "files": [ "src/MathStuff.qs" ]
+}
+```
+
+Now, consider the contents of `MathStuff.qs`:
 
 ```qsharp
 function Add(a: Int, b: Int): Int {
