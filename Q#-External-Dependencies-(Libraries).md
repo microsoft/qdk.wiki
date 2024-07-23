@@ -3,7 +3,7 @@
 
 ## Including an External Project
 
-There are two ways to take a dependency on an external Q# project. The first is a *local dependency*, and the second is a *GitHub* dependency. The easiest way to add a dependency is to use the `add Q# project reference` command from the VS Code command palette with a Q# file or `qsharp.json` manifest file open. 
+There are two ways to take a dependency on an external Q# project. The first is a *local dependency*, and the second is a *GitHub* dependency. The easiest way to add a dependency is to use the `Add Q# project reference` command from the VS Code command palette with a `qsharp.json` manifest file open. (It is also available as a right-click context menu on `qsharp.json` files).
 
 To add a dependency manually, add a `"dependencies"` property to your `qsharp.json` project manifest file. A local dependency looks like this:
 
@@ -111,7 +111,7 @@ Any files included in the project **must** be listed in the `qsharp.json` file u
 }
 ```
 
-In the QDK VS Code extension, a command exists to automatically populate `"files"`. With the `qsharp.json` manifest file open as the active buffer, access the VS Code command palette menu and run `Q#: populate qsharp.json files list`.
+In the QDK VS Code extension, a command exists to automatically populate `"files"`. With the `qsharp.json` manifest file open in the editor, access the VS Code command palette menu and run `Q#: populate qsharp.json files list`. (You can also right click on a `qsharp.json` file and the command is on the context menu).
 
 
 Now, consider the contents of `MathStuff.qs`:
