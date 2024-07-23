@@ -3,7 +3,9 @@
 
 ## Including an External Project
 
-There are two ways to take a dependency on an external Q# project. The first is a *local dependency*, and the second is a *GitHub* dependency. To get started, add a `"dependencies"` property to your `qsharp.json` project manifest file. A local dependency looks like this:
+There are two ways to take a dependency on an external Q# project. The first is a *local dependency*, and the second is a *GitHub* dependency. The easiest way to add a dependency is to use the `add Q# project reference` command from the VS Code command palette with a Q# file or `qsharp.json` manifest file open. 
+
+To add a dependency manually, add a `"dependencies"` property to your `qsharp.json` project manifest file. A local dependency looks like this:
 
 ```json
 {
@@ -35,6 +37,25 @@ And a GitHub dependency looks like this:
 ```
 
 *Note: for GitHub dependencies, the `ref` property refers to a Github [refspec](https://git-scm.com/book/en/v2/Git-Internals-The-Refspec), however we recommend always using a commit hash.*
+
+If the GitHub dependency is in a subdirectory of the repository, an optional `"path"` property can be used to specify that subdirectory:
+
+```json
+{
+  "author": "your name here",
+  "license": "your chosen license here",
+  "dependencies": {
+    "SomeDependency": {
+      "github": {
+        "owner": "GitHubUser",
+        "repo": "GitHubRepoName",
+        "ref": "CommitHash",
+        "path": "/path/to/dependency"
+      }
+    }
+  }
+}
+```
 
 
 ## Accessing an External Project
@@ -80,7 +101,7 @@ Any callable, type, or namespace can be exported for external usage. Consider th
 
 ```
 
-_Note: Any files included in the project **must** be listed in the `qsharp.json` file under `"files"`, so the above project's manifest file should look like this:_
+Any files included in the project **must** be listed in the `qsharp.json` file under `"files"`, so the above project's manifest file should look like this:
 
 ```json
 {
@@ -89,6 +110,9 @@ _Note: Any files included in the project **must** be listed in the `qsharp.json`
   "files": [ "src/MathStuff.qs" ]
 }
 ```
+
+In the QDK VS Code extension, a command exists to automatically populate `"files"`. With the `qsharp.json` manifest file open as the active buffer, access the VS Code command palette menu and run `Q#: populate qsharp.json files list`.
+
 
 Now, consider the contents of `MathStuff.qs`:
 
