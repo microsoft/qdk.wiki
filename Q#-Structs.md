@@ -1,4 +1,4 @@
-Q# structs are a way to organize your code.
+Q# structs are a way to organize your code. Structs will be a replacement for `newtype` UDT's in the long term, but for now, both are available. Structs differ from UDT's in that they are required to have all of their fields named, and structs are a flat data structure, where as UDT's could have multiple layers of depth. In this way, structs are intended to be simpler and easier to work than UDT's and encourage cleaner Q# code.
 
 # Declaration Syntax #
 
