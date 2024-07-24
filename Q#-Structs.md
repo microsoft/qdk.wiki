@@ -1,8 +1,9 @@
-Q# structs are a way to organize your code. Structs will be a replacement for `newtype` UDT's in the long term, but for now, both are available. Structs differ from UDT's in that they are required to have all of their fields named, and structs are a flat data structure, where as UDT's could have multiple layers of depth. In this way, structs are intended to be simpler and easier to work than UDT's and encourage cleaner Q# code.
+Q# structs help you structure and organize your data into custom types that aggregate multiple values. They're sometimes called _product types_ or _records_ in other languages. Structs contain 
+named fields that can be accessed and modified.
 
 # Declaration Syntax #
 
-Structs can be declared in the same scopes as callables by using the `struct` keyword. They have a name and use curly braces to list our named fields.
+Structs are declared using the `struct` keyword. Consider the following example:
 
 ```qsharp
 struct Foo {
@@ -11,9 +12,11 @@ struct Foo {
 }
 ```
 
+This defines a struct named `Foo`, with two fields: `First` of type `Int` and `Second` of type `Double`.
+
 # Construction Syntax #
 
-To construct a declared struct, use the `new` keyword with the struct type name and curly braces to list out the field assignments.
+To construct, or instantiate, a struct, use the `new` keyword with the struct name and curly braces to list out the field assignments.
 
 ```qsharp
 let foo = new Foo { First = 3, Second = 4.5 };
@@ -33,11 +36,6 @@ To access the field members of a struct object, the `.` operator is used.
 let x = bar.First;
 ```
 
+# Relation to `newtype` UDT's #
 
-
-
-
-
-
-
-
+Structs will be a replacement for `newtype` UDT's in the long term, but for now, both are available. Structs differ from UDT's in that they are required to have all of their fields named, and structs are a flat data structure, whereas UDT's could have multiple layers of depth. In this way, structs are intended to be simpler and easier to work than UDT's and encourage cleaner Q# code.
