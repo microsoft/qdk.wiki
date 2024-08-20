@@ -1,6 +1,4 @@
 
-**This feature is currently only available in development builds.**
-
 ## Including an External Project
 
 There are two ways to take a dependency on an external Q# project. The first is a *local dependency*, and the second is a *GitHub* dependency. The easiest way to add a dependency is to use the `Add Q# project reference` command from the VS Code command palette with a `qsharp.json` manifest file open. (It is also available as a right-click context menu on `qsharp.json` files).
