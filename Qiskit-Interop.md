@@ -37,6 +37,7 @@ The modern QDK's resource estimation capablilities are an easy drop-in for users
 Taking the following Azure Quantum example:
 
 ```python
+from qiskit.circuit.random import random_circuit
 from azure.quantum import Workspace
 from azure.quantum.qiskit import AzureQuantumProvider
 
@@ -47,7 +48,7 @@ workspace = Workspace(
 
 provider = AzureQuantumProvider(workspace)
 backend = provider.get_backend('microsoft.estimator')
-circuit : QuantumCircuit = ...
+circuit = random_circuit(2, 2, measure=True)
 
 result = backend.run(circuit).result()
 ```
@@ -55,10 +56,11 @@ result = backend.run(circuit).result()
 To migrate, we'll replace `azure.quantum.qiskit.AzureQuantumProvider` with `ResourceEstimatorBackend` in `qsharp.interop.qiskit`:
 
 ```python
+from qiskit.circuit.random import random_circuit
 from qsharp.interop.qiskit import ResourceEstimatorBackend
 
+circuit = random_circuit(2, 2, measure=True)
 backend = ResourceEstimatorBackend()
-circuit : QuantumCircuit = ...
 
 result = backend.run(circuit).result()
 ```
@@ -70,9 +72,12 @@ The Qiskit interop is provided using OpenQASM 3. Qiskit cicuits are exported as 
 When compiling the OpenQASM, the output semantics are translated to Qiskit's expected ordering and endianess.
 
 ```python
+from qiskit.circuit.random import random_circuit
 from qsharp.interop.qiskit import QSharpBackend
+
+circuit = random_circuit(2, 2, measure=True)
 backend = QSharpBackend()
-circuit : QuantumCircuit = ...
+
 job = backend.run(circuit)
 counts = job.result().get_counts()
 
