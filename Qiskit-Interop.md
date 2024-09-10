@@ -11,6 +11,14 @@ Leveraging the Q# compiler's capabilities for analysis, transformation, code gen
 
 Detailed examples, potential errors, and usage with parameterized ciruits are demonstrated in the [sample Qiskit interop notebook](https://github.com/microsoft/qsharp/tree/main/samples/python_interop/qiskit.ipynb).
 
+## Installation
+
+To get started, you'll need the `qsharp` and `qiskit` packages installed. As a convenience, you can install this via the `qsharp` package as an optional dependency:
+
+```shell
+pip install 'qsharp[qiskit]'==1.8.2.dev0
+```
+
 ## Resource estimation
 
 The resource estimation APIs have two primary ways to perform resource estimation
