@@ -64,7 +64,7 @@ When compiling the OpenQASM, the output semantics are translated to Qiskit's exp
 ```python
 from qsharp.interop.qiskit import QSharpBackend
 backend = QSharpBackend()
-
+circuit : QuantumCircuit = ...
 job = backend.run(circuit)
 counts = job.result().get_counts()
 
