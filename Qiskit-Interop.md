@@ -77,7 +77,7 @@ In addition to regular circuits, newer Qiskit support for classical instructions
 
 [`QIR`](QIR.md) generation, given that it is designed for running on hardware impose additional constraints on programs.
 
-When generating `QIR`, all registers must have been measured into. Any unused registers will raise an error. Additionally, attempting to generate QIR when the profile is set to `Unrestricted`. `Unrestricted` is only valid for simulation. Either `TargetProfile.Base` or `TargetProfile.Adaptive_RI` must be used.
+When generating `QIR`, all registers must have been measured into. If there are any unused registers, an error will be raised. Additionally, attempting to generate QIR when the profile is set to `Unrestricted` will raise an error. The `Unrestricted` profile is only valid for simulation. Either `TargetProfile.Base` or `TargetProfile.Adaptive_RI` must be used. The `target_profile` can be overridden in the `backend.qir(...)` call to switch profiles.
 
 ```python
 from qiskit import ClassicalRegister, QuantumRegister
