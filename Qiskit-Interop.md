@@ -28,7 +28,7 @@ The resource estimation APIs have two primary ways to perform resource estimatio
 
 The `estimate` function is a convenience wrapper which creates a `ResourceEstimatorBackend`, runs it, and returns the result.
 
-For a detailed set of examples, see the [resource estimation with Qiskit sample notebook](https://github.com/microsoft/qsharp/tree/main/samples/estimation/estimation-qiskit.ipynb). Theses examples also show how to use the [`qsharp-widgets`](https://pypi.org/project/qsharp-widgets/) for resource estimation in your own notebooks.
+For a detailed set of examples, see the [resource estimation with Qiskit sample notebook](https://github.com/microsoft/qsharp/tree/main/samples/estimation/estimation-qiskit.ipynb). These examples also show how to use the [`qsharp-widgets`](https://pypi.org/project/qsharp-widgets/) for resource estimation in your own notebooks.
 
 ### Azure Quantum Resource Estimation
 
