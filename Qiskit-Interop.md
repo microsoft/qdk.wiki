@@ -32,7 +32,7 @@ For a detailed set of examples, see the [resource estimation with Qiskit sample 
 
 ### Azure Quantum Resource Estimation
 
-The modern QDK's resource estimation capablilities are an easy drop-in for users of the existing Azure Quantum Resource Estimator tools provided by the [`azure-quantum`](https://pypi.org/project/azure-quantum/) Python package.
+The modern QDK's resource estimation capabilities are an easy drop-in replacement for users of the existing Azure Quantum Resource Estimator tools provided by the [`azure-quantum`](https://pypi.org/project/azure-quantum/) Python package.
 
 Taking the following Azure Quantum example:
 
@@ -53,7 +53,7 @@ circuit = random_circuit(2, 2, measure=True)
 result = backend.run(circuit).result()
 ```
 
-To migrate, we'll replace `azure.quantum.qiskit.AzureQuantumProvider` with `ResourceEstimatorBackend` in `qsharp.interop.qiskit`:
+To migrate to local estimation with the modern QDK, we'll replace `azure.quantum.qiskit.AzureQuantumProvider` with `ResourceEstimatorBackend` in `qsharp.interop.qiskit`:
 
 ```python
 from qiskit.circuit.random import random_circuit
@@ -88,7 +88,7 @@ In addition to regular circuits, newer Qiskit support for classical instructions
 
 ## QIR generation
 
-[`QIR`](QIR.md) generation, given that it is designed for running on hardware impose additional constraints on programs.
+[`QIR`](QIR.md) generation, given that it is designed for running on hardware, imposes additional constraints on programs.
 
 When generating `QIR`, all registers must have been measured into. If there are any unused registers, an error will be raised. Additionally, attempting to generate QIR when the profile is set to `Unrestricted` will raise an error. The `Unrestricted` profile is only valid for simulation. Either `TargetProfile.Base` or `TargetProfile.Adaptive_RI` must be used. The `target_profile` can be overridden in the `backend.qir(...)` call to switch profiles.
 
