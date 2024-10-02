@@ -16,7 +16,7 @@ Detailed examples, potential errors, and usage with parameterized ciruits are de
 To get started, you'll need the `qsharp` and `qiskit` packages installed. As a convenience, you can install this via the `qsharp` package as an optional dependency. You'll also wand the Q# widgets for visualization:
 
 ```shell
-pip install "qsharp[qiskit,widgets]==1.8.2.dev0"
+pip install "qsharp[qiskit,widgets]==1.9"
 ```
 
 ## Resource estimation
