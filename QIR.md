@@ -379,6 +379,26 @@ if M(q) == One {
 
 The use of qubit measurements that depend on another measurement result cannot be included in a program compiled for a target profile that does not support adaptive execution.
 
+### Call to Custom Measurement
+
+Code: `Qsc.CapabilitiesCk.CallToCustomMeasurement`
+
+This indicates that the program calls a custom measurement, which is not supported when compiling for a target profile that does not support adaptive execution. This typically occurs when compiling for the Base Profile. For example, the following code will produce this error if compiled for the Base Profile.
+
+```qsharp
+operation Main() : Result {
+  use q = Qubit();
+  Mx(q);
+}
+
+@Measurement()
+operation Mx(target: Qubit) : Result {
+  body intrinsic;
+}
+```
+
+Calls to custom measurements cannot be included in a program compiled for a target profile that does not support adaptive execution.
+
 ### Use of Dynamic Array Index
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicIndex`
