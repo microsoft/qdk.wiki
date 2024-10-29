@@ -399,6 +399,26 @@ operation Mx(target: Qubit) : Result {
 
 Calls to custom measurements cannot be included in a program compiled for a target profile that does not support adaptive execution.
 
+### Call to Custom Reset
+
+Code: `Qsc.CapabilitiesCk.CallToCustomReset`
+
+This indicates that the program calls a custom reset, which is not supported when compiling for a target profile that does not support adaptive execution. This typically occurs when compiling for the Base Profile. For example, the following code will produce this error if compiled for the Base Profile.
+
+```qsharp
+operation Main() : Unit {
+  use q = Qubit();
+  MyReset(q);
+}
+
+@Reset()
+operation MyReset(target: Qubit) : Result {
+  body intrinsic;
+}
+```
+
+Calls to custom resets cannot be included in a program compiled for a target profile that does not support adaptive execution.
+
 ### Use of Dynamic Array Index
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicIndex`
