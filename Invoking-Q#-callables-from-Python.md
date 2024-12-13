@@ -1,4 +1,27 @@
-The `qsharp` Python package makes it easy to call Q# operations and functions from within Python. Each Q# callable defined in `%%qsharp` magic cells, through calls to `qsharp.eval()`, or defined in a Q# project loaded via `qsharp.init()` is automatically added to the `qsharp.code` module in Python:
+The `qsharp` Python package makes it easy to call Q# operations and functions from within Python. Each Q# callable defined through calls to `qsharp.eval()` or in a Q# project loaded via `qsharp.init()` is automatically added to the `qsharp.code` module in Python:
+
+```python
+import qsharp
+
+qsharp.eval("""
+    operation Superposition() : Result {
+        use q = Qubit();
+        H(q);
+        Std.Diagnostics.DumpMachine();
+        MResetZ(q)
+    }
+    """)
+
+qsharp.code.Superposition()
+```
+```text
+STATE:
+|0⟩: 0.7071+0.0000𝑖
+|1⟩: 0.7071+0.0000𝑖
+One
+```
+
+The same is true for Q# callables defined in Jupyter notebook using the `%%qsharp` cell magic:
 
 <img width="1020" alt="image" src="https://github.com/user-attachments/assets/f1b7c2fa-8390-4a31-aa65-9b5e227254d2" />
 
