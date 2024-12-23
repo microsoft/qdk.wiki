@@ -209,7 +209,7 @@ The use of exponents whose value depends on measurement results cannot be includ
 
 Code: `Qsc.CapabilitiesCk.UseOfDynamicallSizedArray`
 
-This indicates the program uses an array whose size or contents at specific indices depend on a measurement result when the configured target profile does not support array variables. For targets without array support, array variables are eliminated by compilation to produce distinct variables for each array index. If the size or variables at each index of the array cannot be statically determined at compile time the program requires the use of an array variable. For example, the follow code uses an array whose size is dependent on a measurement result:
+This indicates the program uses an array whose size or contents at specific indices depend on a measurement result when the configured target profile does not support array variables. For targets without array support, array variables are eliminated by compilation to produce distinct values for each array index. If the size or values at each index of the array cannot be statically determined at compile time the program requires the use of an array variable. For example, the follow code uses an array whose size is dependent on a measurement result:
 
 ```qsharp
 use q = Qubit();
@@ -219,7 +219,7 @@ if M(q) == One {
 }
 ```
 
-In some cases, even if the size of the array stays the same but an expression conditioned on a measurement changes the value of one of the indices, the compiler can no longer statically determine which index corresponds to which variable. For example:
+In some cases, even if the size of the array stays the same but an expression conditioned on a measurement changes the value of one of the indices, the compiler can no longer statically determine which index corresponds to which value. For example:
 
 ```qsharp
 use q = Qubit();
