@@ -2,7 +2,7 @@ The `qsharp` package works natively on Windows on ARM64 and installs without iss
 
 The Windows on ARM64 installs can be a challenge, as many Python packages do not have binary wheels available, and thus need to be built locally from source when installed. Specifically, `numpy` and `pandas` require the C++ Build Tools, and `jupyterlab` also require a Rust compiler.
 
-Note that `scipy` will not install at all on Windows on ARM64, and that as `qiskit` depends on `scipy` it will also fail to install. (See tracking issue <https://github.com/scipy/scipy/issues/21562>).
+Note that `scipy` will not install at all on Windows on ARM64, and that as `qiskit` depends on `scipy` it will also fail to install. (See tracking issue <https://github.com/scipy/scipy/issues/21562>). The `conda` project also does not support Windows on ARM64 currently - see <https://github.com/conda/conda/issues/11472>)
 
 The easiest way to install the C++ Build Tools, Rust, and Python itself on a Windows machine is via `winget`. To install the Visual Studio C++ Build Tools with the necessary components run:
 
