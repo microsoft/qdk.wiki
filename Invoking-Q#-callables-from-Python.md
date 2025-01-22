@@ -72,6 +72,13 @@ qsharp.eval(
 res = qsharp.estimate(qsharp.code.Test, params, 7)
 ```
 
+## Generating Circuits from Callables
+
+Callables can also be used with `qsharp.circuit()` to generate a circuit description for the given arguments. These can then be displayed with the circuit widget:
+
+<img width="879" alt="image" src="https://github.com/user-attachments/assets/2d8bc226-78b3-4249-a35e-c3cc99b95e05" />
+
+
 ## Compiling QIR from Callables
 
 Python wrappers around Q# callables can also be used with `qsharp.compile()` to generate QIR. The QIR compilation will use the provided arguments from Python, making it easier to iterate over different parameters for different compilations. For example, this code uses a Q# operation with a paramter for the number of qubits and passes that as an argument from Python:
