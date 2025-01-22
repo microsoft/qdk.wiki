@@ -33,9 +33,58 @@ These callables can also be imported within the Python environment:
 
 <img width="1020" alt="image" src="https://github.com/user-attachments/assets/75134177-ea69-4b54-94e8-9d72a112022f" />
 
+## Passing arguments to Callables
+
 Python literals and variables can be passed directly to Q# callables like any other Python function, and types that support conversion into the equivalent Q# types will work as expected:
 
 <img width="1020" alt="image" src="https://github.com/user-attachments/assets/20d18dbc-d322-4e95-a404-c4c4e983641b" />
+
+## Using Callables in `qsharp.run()`
+
+Python wrappers around Q# callables can also be passed to the `qsharp.run()` function to simulate them across multiple shots. Simply pass the relevant Python callable as the first parameter, the number of shots as the second, and any arguments to the callable as additional arguments to `run`:
+
+```python
+qsharp.eval(
+    'operation Foo(nResults : Int) : Result[] { Repeated(Zero, nResults) }'
+)
+qsharp.run(qsharp.code.Foo, 3, 2)
+```
+```text
+[[Zero, Zero], [Zero, Zero], [Zero, Zero]]
+```
+
+## Resource Estimation with Callables
+
+Callables can also be provided to `qsharp.estimate()` to trigger the Azure Quantum Resource Estimator. Like with `qsharp.run()` above, the first parameter can be a Callable from `qsharp.code` (either explicitly referenced or previously imported). The arguments to the Q# Callable must appear after the estimation parameters and before any named arguments to be picked up as variadic arguments:
+
+```python
+qsharp.eval(
+    """
+    operation Test(nQubits : Int) : Unit {
+        use qs = Qubit[nQubits];
+        for q in qs {
+            T(q);
+            M(q);
+        }
+    }
+    """
+)
+res = qsharp.estimate(qsharp.code.Test, params, 7)
+```
+
+## Compiling QIR from Callables
+
+Python wrappers around Q# callables can also be used with `qsharp.compile()` to generate QIR. The QIR compilation will use the provided arguments from Python, making it easier to iterate over different parameters for different compilations. For example, this code uses a Q# operation with a paramter for the number of qubits and passes that as an argument from Python:
+
+```python
+qsharp.init(target_profile=qsharp.TargetProfile.Base)
+qsharp.eval(
+    "operation Program(nQubits : Int) : Result[] { use qs = Qubit[nQubits]; MResetEachZ(qs) }"
+)
+qir = qsharp.compile(qsharp.code.Program, 5)
+```
+
+## Compatibility
 
 If a Python value cannot be converted into the correct Q# type or the wrong number of arguments are provided, an exception is raised:
 
@@ -45,11 +94,15 @@ Not all Q# types support conversion from/to Python; if a callable has arguments 
 
 <img width="1020" alt="image" src="https://github.com/user-attachments/assets/44ab65c6-71ac-4699-a048-a7002fdb33cc" />
 
-Unsupported interop types include Qubits, structs/user-defined-types, and callables.
+Unsupported interop types include Qubits, structs/user-defined-types, and other callables.
+
+## Projects as Modules
 
 When using projects, Q# callables will be with a module hierarchy matching the namespace hierarchy of the project:
 
 <img width="1020" alt="image" src="https://github.com/user-attachments/assets/a2227a5a-0950-4c70-8ba4-f76caedd06fb" />
+
+## Resetting loaded Callables
 
 When `qsharp.init()` is called the current compilation and simulator state is reset, so all callables are removed from the `qsharp.code` module:
 
