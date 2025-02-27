@@ -18,4 +18,4 @@ Some high-level notes for the team when doing a release.
 7. If so, click on "Review" and approve proceeding to the publish stage.
 8. The 3 "publish" jobs may take up to 5 mins, and the VS Code Marketplace validation may take another few mins before the new version is "live".
 9. Validate that versions are showing up as expected on PyPI, npm, and VS Code marketplace.
-10. If this was a `stable` release, then create a new release with the appropriate tag at <https://github.com/microsoft/qsharp/releases/new> following the format of prior releases. Note that the tag will be created when the release is published if it was not created ahead of time.
+10. If this was a `stable` release, then create a new release with the appropriate tag at <https://github.com/microsoft/qsharp/releases/new> following the format of prior releases (e.g., `v1.2.3`). Note that the tag will be created when the release is published if it was not created ahead of time.
