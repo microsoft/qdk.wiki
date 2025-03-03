@@ -22,20 +22,6 @@ The Circuit Editor is a new feature in the Quantum Development Kit that allows u
 - **Standalone Circuit**: Run circuits on their own, without having to have a Q# project.
 
 #### Example
-```typescript
-async function showCircuitCommand(
-  extensionUri: Uri,
-  operation: IOperationInfo | undefined,
-) {
-  const program = await getActiveProgram();
-  const result = await generateCircuit(extensionUri, { program: program.programConfig, operation });
-  if (result.result === "success") {
-    // Display the circuit
-  } else {
-    // Handle errors
-  }
-}
-```
 
 #### References
 - [Circuit Editor Experience Issue](https://github.com/microsoft/qsharp/issues/2130): Tracking issue for Circuit Editor features and tasks.
