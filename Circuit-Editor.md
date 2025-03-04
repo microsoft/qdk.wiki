@@ -23,5 +23,7 @@ The Circuit Editor is a new feature in the Quantum Development Kit that allows u
 
 #### Example
 
+![Circuit Editor](https://github.com/user-attachments/assets/bed002b1-9248-4cc1-bc9f-4ba52abd1c40)
+
 #### References
 - [Circuit Editor Experience Issue](https://github.com/microsoft/qsharp/issues/2130): Tracking issue for Circuit Editor features and tasks.
