@@ -10,8 +10,8 @@ The Circuit Editor is a new feature in the Quantum Development Kit that allows u
 
 #### How to Access the Circuit Editor
 1. Create or open an exiting Q# project.
-2. Add a new circuit file with the extension `.qviz`.
-3. Open that file in VS Code. The editor is the default view for `.qviz` files.
+2. Add a new circuit file with the extension `.qsc`.
+3. Open that file in VS Code. The editor is the default view for `.qsc` files.
 
 ### Features to Try Out in the Circuit Editor
 
