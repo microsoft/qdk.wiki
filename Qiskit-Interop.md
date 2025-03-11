@@ -9,14 +9,14 @@ Leveraging the Q# compiler's capabilities for analysis, transformation, code gen
 - [Q# Simulation](#q-simulation) of Qiskit circuits using Q#'s simulation capabilities
 - [QIR generation](#qir-generation) from Qiskit circuits leveraging the [modern QDKs advanced code generation capabilities](https://devblogs.microsoft.com/qsharp/integrated-hybrid-support-in-the-azure-quantum-development-kit/).
 
-Detailed examples, potential errors, and usage with parameterized ciruits are demonstrated in the [sample Qiskit interop notebook](https://github.com/microsoft/qsharp/tree/main/samples/python_interop/qiskit.ipynb).
+Detailed examples, potential errors, and usage with parameterized circuits are demonstrated in the [sample Qiskit interop notebook](https://github.com/microsoft/qsharp/tree/main/samples/python_interop/qiskit.ipynb).
 
 ## Installation
 
 To get started, you'll need the `qsharp` and `qiskit` packages installed. As a convenience, you can install this via the `qsharp` package as an optional dependency. You'll also wand the Q# widgets for visualization:
 
 ```shell
-pip install "qsharp[qiskit,widgets]==1.9"
+pip install "qsharp[qiskit,widgets]==1.14"
 ```
 
 ## Resource estimation
