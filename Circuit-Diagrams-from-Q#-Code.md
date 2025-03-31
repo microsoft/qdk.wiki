@@ -89,17 +89,17 @@ Another run of the simulation may yield a measurement outcome of `Zero`, and now
 
 The currently selected target profile (set using `qsharp.init()` in Python, and the status bar icon in VS Code) influences how the circuit is synthesized. 
 
-Specifically, gate decompositions are applied that would make the resulting circuit compatible with the capabilities of the target hardware. These are the same decompositions that would get applied during code (QIR) generation and submission to Azure Quantum.
+Specifically, any callables with different versions conditionally compiled for different targets via the `@Config` attribute will show the circuit for the version currently included in the compilation.
 
-As an example, take the [Measurement.qs](../blob/main/samples/algorithms/Measurement.qs) sample. When target profile is set to "Unrestricted", the gates displayed on the circuit correspond exactly to the quantum operations that are invoked in the Q# program.
+As an example, take the `AND` operation from the standard library. This operation uses a different decomposition for Base profile vs other profiles. When run with "Unrestricted" the circuit output reflects the simple decomposition using `CCNOT`:
 
-![image](https://github.com/microsoft/qsharp/assets/16928427/e52ba518-f3b3-49ac-baff-a55caaa8c735)
+![image](https://github.com/user-attachments/assets/644eaeec-e5d4-4d40-bcf1-14f0d32c5b90)
 
-When the target profile is "QIR: Base", the circuit looks different.
+When the target profile is "QIR: Base", the circuit looks different:
 
-![image](https://github.com/microsoft/qsharp/assets/16928427/cabb17c4-cd79-45cb-80ce-62b5856412d0)
+![image](https://github.com/user-attachments/assets/a5cf7016-40b7-45ae-8a66-4b32212f5944)
 
-Since Base Profile targets do not allow qubit reuse after measurement, the measurement is now performed on an entangled qubit instead. Since Reset is not a supported gate in Base Profile, it's dropped. The resulting circuit matches what would be run on hardware if this program was submitted to Azure Quantum with this target profile.
+The resulting circuit matches what would be run on hardware if this program was submitted to Azure Quantum with this target profile.
 
 ## Troubleshooting
 
