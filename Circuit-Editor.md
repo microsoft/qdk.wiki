@@ -29,13 +29,6 @@ The Circuit Editor in the Quantum Development Kit offers a range of features to 
 ### Using Circuits in Q# projects
 Circuit files define operations that can be referenced elsewhere in the same Q# project in Q# code. They will appear like any other operation and are supported by the language service with features like completions, signature help, and go-to definition. The circuit file will define a namespace based on the file name, similar to how Q# files do, and the circuit described by the file will define an operation of the same name under that same namespace. For example, to reference the circuit defined in Foo.qsc in your Q# code, you'd use the following import statement: `import Foo.Foo;`. In the future, we'd like to add the ability to support naming the circuit (and Q# operation) independently and support multiple circuits per file, resulting in multiple operations under the namespace.
 
-### Advanced Features (Upcoming)
-- **View Generated Q#**: Easily view the Q# that is generated from a circuit in a readonly tab/panel.
-- **Conditional Branching and Loops**: Add complex logic to circuits with conditional operations and looping constructs.
-- **Custom Gates**: Create and use custom gates, including gates defined in Q#, in circuits for more customizability in designing quantum circuits.
-- **Integration with Jupyter Notebooks**: Be able to create and edit circuits in a notebook.
-- **Standalone Circuit**: Run circuits on their own, without having to have a Q# project.
-
 ### Example
 
 ![Circuit Editor2](https://github.com/user-attachments/assets/9f75a644-4a68-4d63-8fc0-0ebb4cabca54)
