@@ -31,4 +31,4 @@ Circuit files define operations that can be referenced elsewhere in the same Q# 
 
 ### Example
 
-![Circuit Editor2](https://github.com/user-attachments/assets/9f75a644-4a68-4d63-8fc0-0ebb4cabca54)
+![Circuit Editor](https://github.com/user-attachments/assets/024bb753-7044-447b-9bd4-81e2024c25c2)
