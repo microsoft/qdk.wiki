@@ -54,16 +54,127 @@ See [this wiki article](https://github.com/microsoft/qsharp/wiki/Submitting-jobs
 
 > Prequisites: Follow Steps 1-3 from the [Tutorial: Q# in Jupyter Notebooks and VS Code](https://github.com/microsoft/qsharp/wiki/Working-with-Jupyter-Notebooks#tutorial-q-in-jupyter-notebooks-and-vs-code)
 
-## 4. Run OpenQASM in a notebook cell
+## 4. Run OpenQASM in a Python notebook cell
 
-```openqasm
-%%openqasm
+```python
+from qsharp import BitFlipNoise
+from qsharp.qasm import run
+result = run(
+    """
+    include "stdgates.inc";
+    qubit[2] q;
+    reset q;
+    h q[0];
+    cx q[0], q[1];
+    bit c = measure q;
+    """,
+    shots=10,
+    noise=BitFlipNoise(0.1),
+)
+print(results)
+```
 
-include "stdgates.inc";
-qubit[2] q;
-h q[0];
-cx q[0], q[1];
-bit[2] c;
-c[0] = measure q[0];
-c[1] = measure q[1];
+## 5. Use OpenQASM program from Python
+
+First we'll import the OpenQASM program into the Python environment leveraging the `import_qasm` call and giving the program a name which we can reference (the default is `program`):
+
+```python
+from qsharp import init
+from qsharp.qasm import import_qasm
+import_qasm(
+    """
+    include "stdgates.inc";
+    qubit[2] q;
+    reset q;
+    h q[0];
+    cx q[0], q[1];
+    bit c = measure q;
+    """,
+    name="bell",
+)
+```
+
+With the OpenQASM program loaded into a callable name `bell`, we can now import it via the QDK's Python bindings:
+```python
+from qsharp.code import bell
+bell()
+```
+
+Additionally, since it is defined in the session, we can run it directly from a Q# cell:
+
+```qsharp
+%%qsharp
+bell()
+```
+
+This also unlocks all of the other QDK package functionality. Like noisy simulation:
+
+```python
+import qsharp
+from qsharp_widgets import Histogram
+
+Histogram(qsharp.run("bell()", shots=1000, noise=qsharp.DepolarizingNoise(0.01)))
+```
+
+Circuit rendering:
+
+```python
+qsharp.circuit(qsharp.code.bell)
+```
+
+Circuit widget rendering:
+
+```python
+from qsharp_widgets import Circuit
+Circuit(qsharp.circuit(qsharp.code.bell))
+```
+
+Code generation:
+
+```python
+print(qsharp.compile(bell))
+```
+
+
+We can also define input for the compiled OpenQASM code so that we can parameterize input:
+
+```python
+import_qasm(
+    """
+    include "stdgates.inc";
+    input float theta;
+    qubit[2] q;
+    rx(theta) q[0];
+    rx(-theta) q[1];
+    bit[2] c;
+    c = measure q;
+    """,
+    name="parameterized_circuit",
+)
+
+from qsharp.code import parameterized_circuit
+print(qsharp.compile(parameterized_circuit, 1.57))
+```
+
+We can also compile the OpenQASM directly without the QDK's Python bindings:
+
+```python
+from qsharp import TargetProfile
+from qsharp.qasm import compile
+
+compilation = compile(
+    """
+    include "stdgates.inc";
+    input float theta;
+    qubit[2] q;
+    rx(theta) q[0];
+    rx(-theta) q[1];
+    bit[2] c;
+    c = measure q;
+    """,
+    1.57,
+    target_profile=TargetProfile.Base,
+)
+
+print(compilation)
 ```
