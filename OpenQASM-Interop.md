@@ -12,6 +12,13 @@ This extension provides both a rich Q# development environment and Azure Quantum
 - Completions
 - Code lens
 
+## Samples
+
+Several common quantum algorithms are provided as samples in the completion list. After creating a new `.qasm` document, type `sample` to filter the completion list to them, and tab-complete to insert the sample.
+
+![image](https://github.com/user-attachments/assets/3cf74f48-0bec-4a6e-921b-92484326701e)
+
+
 ## Running and Debugging OpenQASM Code
 
 After developing a OpenQASM quantum algorithm, you have the option to run your code. This can be done either locally on a quantum simulator, for free; or via submission to Azure Quantum, for a price.
