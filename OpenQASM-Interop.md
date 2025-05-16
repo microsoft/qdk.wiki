@@ -29,7 +29,17 @@ In VS Code, access the Command Palette (`ctrl`/`cmd`+`shift`+`P`). Run the comma
 ### Debugging Locally
 The extension includes a debugger. The debugger can handle typical breakpoint-style debugging (step into, over, out of, etc) as well as render program state.
 
-To start the debugger, click the debug icon in the top left of VS Code. Select "Debug File".
+To start the debugger, click the debug icon in the top right of VS Code. Select "Debug File".
+
+![image](https://github.com/user-attachments/assets/d7d032b4-fd02-43e2-9ac9-cd9104e48478)
+
+Alternatively, you can click on the `Debug` code lens at the top of the OpenQASM program.
+
+![image](https://github.com/user-attachments/assets/03f03b63-bb69-4910-b0a8-66f9c6ad81c3)
+
+From here, the state of the program should be visible in the debugger pane on the left, and breakpoints will work. You can see the qubit state as well as local variable state in the "Variables" section:
+
+![image](https://github.com/user-attachments/assets/d77185cd-1d8b-45db-a25b-570e8e57d307)
 
 ### Running via Azure Quantum
 
