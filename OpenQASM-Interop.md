@@ -57,8 +57,12 @@ See [this wiki article](https://github.com/microsoft/qsharp/wiki/Submitting-jobs
 ## 4. Run OpenQASM in a Python notebook cell
 
 ```python
-from qsharp import BitFlipNoise
+import qsharp
+from qsharp import BitFlipNoise, TargetProfile
 from qsharp.qasm import run
+
+qsharp.init(target_profile=TargetProfile.Base)
+
 result = run(
     """
     include "stdgates.inc";
@@ -79,8 +83,11 @@ print(results)
 First we'll import the OpenQASM program into the Python environment leveraging the `import_qasm` call and giving the program a name which we can reference (the default is `program`):
 
 ```python
-from qsharp import init
+from qsharp import init, TargetProfile
 from qsharp.qasm import import_qasm
+
+qsharp.init(target_profile=TargetProfile.Base)
+
 import_qasm(
     """
     include "stdgates.inc";
@@ -110,7 +117,6 @@ bell()
 This also unlocks all of the other QDK package functionality. Like noisy simulation:
 
 ```python
-import qsharp
 from qsharp_widgets import Histogram
 
 Histogram(qsharp.run("bell()", shots=1000, noise=qsharp.DepolarizingNoise(0.01)))
