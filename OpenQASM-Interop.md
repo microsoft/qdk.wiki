@@ -45,11 +45,6 @@ From here, the state of the program should be visible in the debugger pane on th
 
 See [this wiki article](https://github.com/microsoft/qsharp/wiki/Submitting-jobs-to-Azure-Quantum) for instructions on submitting to Azure.
 
-## Code Lens
-
-
-
-
 # Python
 
 > Prequisites: Follow Steps 1-3 from the [Tutorial: Q# in Jupyter Notebooks and VS Code](https://github.com/microsoft/qsharp/wiki/Working-with-Jupyter-Notebooks#tutorial-q-in-jupyter-notebooks-and-vs-code)
