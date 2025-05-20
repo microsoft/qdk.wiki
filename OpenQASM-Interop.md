@@ -54,7 +54,7 @@ See [this wiki article](https://github.com/microsoft/qsharp/wiki/Submitting-jobs
 ```python
 import qsharp
 from qsharp import BitFlipNoise, TargetProfile
-from qsharp.qasm import run
+from qsharp.openqasm import run
 
 qsharp.init(target_profile=TargetProfile.Base)
 
@@ -79,7 +79,7 @@ First we'll import the OpenQASM program into the Python environment leveraging t
 
 ```python
 from qsharp import init, TargetProfile
-from qsharp.qasm import import_qasm
+from qsharp.openqasm import import_openqasm
 
 qsharp.init(target_profile=TargetProfile.Base)
 
@@ -161,7 +161,7 @@ We can also compile the OpenQASM directly without the QDK's Python bindings:
 
 ```python
 from qsharp import TargetProfile
-from qsharp.qasm import compile
+from qsharp.openqasm import compile
 
 compilation = compile(
     """
