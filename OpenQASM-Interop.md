@@ -1,11 +1,10 @@
-The modern QDK provides interoperability with OpenQASM programs built upon the core Q# compiler infrastructure.
+The QDK provides interoperability with OpenQASM programs built upon the core QDK compiler infrastructure.
 
 # Editing OpenQASM in VS Code
 
-This extension provides both a rich Q# development environment and Azure Quantum integration. Features of the extension include:
+This extension provides both a rich OpenQASM development environment and Azure Quantum integration. Features of the extension include:
 
 - Syntax highlighting and basic syntax features (e.g. brace matching)
-- OpenQASM cell support in Jupyter notebooks. The extension will detect `%%openqasm` magic cells and automatically update the cell language to OpenQASM
 - Error checking in OpenQASM source files
 - Breakpoint debugging and script execution for OpenQASM source files
 - Integration with Azure Quantum for quantum job submission
@@ -175,7 +174,26 @@ compilation = compile(
     """,
     1.57,
     target_profile=TargetProfile.Base,
-)
+) 
 
 print(compilation)
 ```
+
+# Known limitations and issues
+
+This is an early release of OpenQASM support in the QDK and its capabilities will evolve over time.
+
+### Unsupported OpenQASM language features
+
+- Array references
+- Hardware qubit ids
+- Duration type value, this includes supplying durations on `gates` and `box` instructions.
+- Stretch type values
+- `break` keyword
+- `continue` keyword
+- Alias declarations
+- Calibration statements
+- Calibration grammar statements
+- Defcal statements
+- Delay statements
+
