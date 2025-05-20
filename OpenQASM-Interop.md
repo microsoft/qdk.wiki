@@ -186,6 +186,7 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 ### Unsupported OpenQASM language features
 
 - Array references
+- Extern functions
 - Hardware qubit ids
 - Duration type value, this includes supplying durations on `gates` and `box` instructions.
 - Stretch type values
