@@ -187,6 +187,8 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 
 - Array references
 - Extern functions
+- Built-in functions (`sin`, `cos`, etc.)
+- `sizeof` and `durationof` calls
 - Hardware qubit ids
 - Duration type value, this includes supplying durations on `gates` and `box` instructions.
 - Stretch type values
