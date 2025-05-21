@@ -202,6 +202,7 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 
 - importing files other than `"stdgates.inc"`
 - `angle` input variables must be defined as `float`
+- Ranges with open start or end: `[:1:5]`, `[0:1:]`
 - Array references (passing arrays as parameters)
   - `Qubit[n]` and `bit[n]` _are_ supported as parameters
 - Extern functions
