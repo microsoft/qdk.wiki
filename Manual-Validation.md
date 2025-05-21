@@ -20,6 +20,7 @@ To do
   - Trace circuit: BernsteinVazirani sample
   - Non-trace circuit: BitFlip sample
   - Test Q# projects with circuit files in them: circiut-integartion sample
+- Q# Notebook: circuit notebook
 
 ## Circuit Editor
 - New circuit file:
