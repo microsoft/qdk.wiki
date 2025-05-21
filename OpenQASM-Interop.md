@@ -223,6 +223,5 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 - Implicit casting is too lenient compiling more programs that technically allowed
   - This includes workarounds for tools that generate invalid OpenQASM such as Qiskit's `Exporter` class.
 - Specifying a gate name immediately followed by a `;` does not cause an error and the gate call is ignored (`h;` for example).
-- `Qasm.Lowerer.CannotCallNonFunction` errors have the wrong error location.
 - Function names in errors are not pretty printed.
 - `gate` is not highlighted as a keyword.
