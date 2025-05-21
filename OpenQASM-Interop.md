@@ -201,6 +201,7 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 ### Unsupported or unimplemented OpenQASM language features
 
 - importing files other than `"stdgates.inc"`
+- `angle` input variables must be defined as `float`
 - Array references (passing arrays as parameters)
   - `Qubit[n]` and `bit[n]` _are_ supported as parameters
 - Extern functions
