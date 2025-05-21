@@ -111,27 +111,36 @@ bell()
 This also unlocks all of the other QDK package functionality. Like noisy simulation:
 
 ```python
+from qsharp.code import bell
 from qsharp_widgets import Histogram
 
+# run it as called from Q#
 Histogram(qsharp.run("bell()", shots=1000, noise=qsharp.DepolarizingNoise(0.01)))
+# or invoke the Python callable directly
+Histogram(qsharp.run(bell, shots=1000, noise=qsharp.DepolarizingNoise(0.01)))
 ```
 
 Circuit rendering:
 
 ```python
-qsharp.circuit(qsharp.code.bell)
+from qsharp.code import bell
+qsharp.circuit(bell)
 ```
 
 Circuit widget rendering:
 
 ```python
+from qsharp.code import bell
 from qsharp_widgets import Circuit
-Circuit(qsharp.circuit(qsharp.code.bell))
+
+Circuit(qsharp.circuit(bell))
 ```
 
 Code generation:
 
 ```python
+from qsharp.code import bell
+
 print(qsharp.compile(bell))
 ```
 
@@ -153,7 +162,9 @@ import_qasm(
 )
 
 from qsharp.code import parameterized_circuit
-print(qsharp.compile(parameterized_circuit, 1.57))
+
+bound_compilation = qsharp.compile(parameterized_circuit, 1.57)
+print(bound_compilation)
 ```
 
 We can also compile the OpenQASM directly without the QDK's Python bindings:
@@ -183,14 +194,16 @@ print(compilation)
 
 This is an early release of OpenQASM support in the QDK and its capabilities will evolve over time.
 
-### Unsupported OpenQASM language features
+### Unsupported or unimplemented OpenQASM language features
 
-- Array references
+- importing files other than `"stdgates.inc"`
+- Array references (passing arrays as parameters)
+  - `Qubit[n]` and `bit[n]` _are_ supported as parameters
 - Extern functions
 - Built-in functions (`sin`, `cos`, etc.)
 - `sizeof` and `durationof` calls
 - Hardware qubit ids
-- Duration type value, this includes supplying durations on `gates` and `box` instructions.
+- Duration type value, this includes supplying durations on `gate` and `box` instructions.
 - Stretch type values
 - `break` keyword
 - `continue` keyword
