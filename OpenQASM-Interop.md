@@ -194,6 +194,10 @@ print(compilation)
 
 This is an early release of OpenQASM support in the QDK and its capabilities will evolve over time.
 
+### Known limitations or constraints
+
+- Compiling programs with input variables requires the Python API
+
 ### Unsupported or unimplemented OpenQASM language features
 
 - importing files other than `"stdgates.inc"`
@@ -213,3 +217,12 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 - Defcal statements
 - Delay statements
 
+### Issues
+
+- Trying to include an external file has its error location incorrectly set to the top of the file
+- Implicit casting is too lenient compiling more programs that technically allowed
+  - This includes workarounds for tools that generate invalid OpenQASM such as Qiskit's `Exporter` class.
+- Specifying a gate name immediately followed by a `;` does not cause an error and the gate call is ignored (`h;` for example).
+- `Qasm.Lowerer.CannotCallNonFunction` errors have the wrong error location.
+- Function names in errors are not pretty printed.
+- `gate` is not highlighted as a keyword.
