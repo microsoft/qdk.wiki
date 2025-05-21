@@ -21,7 +21,7 @@ To do
   - Non-trace circuit: BitFlip sample
   - Test Q# projects with circuit files in them: circiut-integartion sample
 
-## Circuit Editor:
+## Circuit Editor
 - New circuit file:
 
 ![image](https://github.com/user-attachments/assets/0617be6b-4e7b-40d5-b096-be9921b702e6)
