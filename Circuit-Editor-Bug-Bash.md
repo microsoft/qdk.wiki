@@ -43,6 +43,10 @@ Example of an empty or new circuit file:
    - Add controls to a gate using the gate's context menu.
    - Remove controls by dragging them off the circuit or using context menu on gate or control.
 
+Example of populating a circuit:
+
+![CE - drag and drop 6](https://github.com/user-attachments/assets/5639b1a5-432d-4bb5-b1e1-e6ea3810cb3e)
+
 3. Qubit Operations
 
    - Add qubits by dragging gates onto the ghost line.
@@ -50,6 +54,11 @@ Example of an empty or new circuit file:
    - Verify trailing (bottom) qubit lines are removed.
    - Verify non-trailing empty qubit lines are allowed.
    - Delete qubits by dragging the qubit line off the circuit.
+
+Example of moving qubits:
+
+![CE - drag and drop qubits](https://github.com/user-attachments/assets/0ec26237-99bc-466e-b8e9-3bddfb4fe552)
+
 
 4. Gate Movement
 
@@ -68,6 +77,10 @@ Example of gate movement:
    - Test argument validation (empty, invalid, valid input). Only simple arithmetic expressions are allowed.
    - Edit arguments by clicking on the argument on the gate or through the gate's context menu.
    - Use Pi button or enter "pi".
+
+Example of Adding a gate with an argument:
+
+![CE - arguments](https://github.com/user-attachments/assets/9eeb3d83-79f9-4e52-8c64-bfef281e9ec7)
 
 6. Measurement Gates
 
