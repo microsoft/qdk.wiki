@@ -66,6 +66,7 @@ Example of moving qubits:
    - Move gates into new/existing columns (start, middle, and end of circuit).
    - Verify empty columns are removed.
    - Move gates with controls (controls move with gate).
+   - Make copies of a gate by moving it while holding down the Ctrl key.
 
 Example of gate movement:
 
