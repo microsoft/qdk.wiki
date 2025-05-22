@@ -1,6 +1,6 @@
 # Circuit Editor Bug Bash Instructions
 
-## Creating a Q# Project with a Circuit File##
+## Creating a Q# Project with a Circuit File
 
 1. Create an Empty Project Folder
 
