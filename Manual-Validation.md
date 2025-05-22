@@ -2,8 +2,8 @@
 - open terminal in repo root:
   - `pip uninstall qsharp_widgets`
   - `pip uninstall qsharp`
-  - `python .\build.py --wasm --npm --vscode --pip
-  - `pip install .\pip\
+  - `python .\build.py --wasm --npm --vscode --pip`
+  - `pip install .\pip\`
   - `pip install .\widgets\`
 - new terminal in repo root:
   - `cd vscode`
