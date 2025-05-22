@@ -16,7 +16,7 @@ To do
 # Circuit editor
 
 ## Circuit Visualization
-- Circuit Code Action
+- Circuit Code Lens
   - Trace circuit: BernsteinVazirani sample
   - Non-trace circuit: BitFlip sample
   - Test Q# projects with circuit files in them: circiut-integartion sample
