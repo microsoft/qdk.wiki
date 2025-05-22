@@ -32,6 +32,10 @@ Test each action and note any unexpected behavior or UI issues.
    - Open an existing circuit file.
    - Open an empty circuit file.
 
+Example of an empty or new circuit file:
+
+![image](https://github.com/user-attachments/assets/0617be6b-4e7b-40d5-b096-be9921b702e6)
+
 2. Gate Operations
 
    - Add a gate from the toolbox by dragging a gate from the toolbox onto the circuit.
@@ -54,6 +58,10 @@ Test each action and note any unexpected behavior or UI issues.
    - Verify empty columns are removed.
    - Move gates with controls (controls move with gate).
 
+Example of gate movement:
+
+![CE - drag and drop 5](https://github.com/user-attachments/assets/70796b1d-4e42-4906-a38e-7434e5a6ea7b)
+
 5. Gate Arguments
 
    - Add a gate that requires arguments (prompt appears).
@@ -65,3 +73,7 @@ Test each action and note any unexpected behavior or UI issues.
 
    - Add multiple measurement gates to the same qubit.
    - Move measurement gates and verify lines update correctly.
+
+Example of measurement lines readjusting:
+
+![CE - measurement gates](https://github.com/user-attachments/assets/8097ea7b-3eea-4dc9-ab9c-6d4e2997ea5f)
