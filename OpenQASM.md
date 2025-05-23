@@ -221,9 +221,4 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 
 ### Issues
 
-- Trying to include an external file has its error location incorrectly set to the top of the file
-- Implicit casting is too lenient compiling more programs that technically allowed
-  - This includes workarounds for tools that generate invalid OpenQASM such as Qiskit's `Exporter` class.
-- Specifying a gate name immediately followed by a `;` does not cause an error and the gate call is ignored (`h;` for example).
-- Function names in errors are not pretty printed.
-- `gate` is not highlighted as a keyword.
+Tracked in [OpenQASM Active Issues #2451](https://github.com/microsoft/qsharp/issues/2451)
