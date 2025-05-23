@@ -13,9 +13,12 @@
 * [[Curated list of Q# libraries]]
 * [[Advanced Topics and Configuration]]
 
+**OpenQASM support**
+* [[OpenQASM]]
+
 **VS Code**
 * [[Editing Q# in VS Code]]
-* [[Make the best of Q# and VS Code agent mode]]
+* [[Make the most of the QDK and VS Code agent mode]]
 * [[Testing Q# Code in VS Code]]
 
 **Python**
@@ -35,3 +38,5 @@
 **For contributors**
 * [[Markdown and LaTeX guidelines]]
 * [[Release process]]
+* [[Manual Validation]]
+* [[Circuit Editor Bug Bash]]
