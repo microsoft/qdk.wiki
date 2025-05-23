@@ -1,18 +1,18 @@
-The QDK VS Code Extension works great with [agent mode in VS Code](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode). Agent mode is an AI-assisted coding experience, powered by GitHub Copilot, that has powerful capabilities for writing code and performing a variety of other development tasks.
+The Quantum Development Kit VS Code Extension works great with [agent mode in VS Code](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode). Agent mode is an AI-assisted coding experience, powered by GitHub Copilot, that has powerful capabilities for writing code and performing a variety of other development tasks.
 
-Agent mode works great out of the box, but we can optimize it to work even better with Q# and Azure Quantum. Here are some tips for a seamless experience:
+Agent mode works great out of the box, but we can optimize it to work even better with the QDK and Azure Quantum. Here are some tips for a seamless experience:
 
-1. [Add Copilot instructions for Q#](#tip-1-add-copilot-instructions-for-q)
+1. [Add Copilot instructions for Q# and OpenQASM](#tip-1-add-copilot-instructions-for-q-and-openqasm)
 2. [Use the QDK tools](#tip-2-use-the-qdk-tools)
 3. [Try different models](#tip-3-try-different-models)
 
-## Tip 1: Add Copilot instructions for Q#
+## Tip 1: Add Copilot instructions for Q# and OpenQASM
 
-**Add Copilot instructions to your workspace by invoking the command "Q#: Add Copilot instructions file for Q#".**
+**Add Copilot instructions to your workspace by invoking the command "QDK: Add Copilot instructions file for Q# and OpenQASM".**
 
-GitHub Copilot can be configured to look for [instruction files](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files). These files provide custom instructions, written in natural language, to customize Copilot for your development flow. Luckily, when it comes to working with Q#, you don't need to write your own instructions - the QDK includes a prepared set of instructions for Copilot, that include best practices for Q# and Azure Quantum.
+GitHub Copilot can be configured to look for [instruction files](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files). These files provide custom instructions, written in natural language, to customize Copilot for your development flow. Luckily, when it comes to working with the QDK, you don't need to write your own instructions - the QDK includes a prepared set of instructions for Copilot, that include best practices for Q#, OpenQASM and Azure Quantum.
 
-Add these instructions to your settings by opening the command palette (ctrl+shift+p or cmd+shift+p) and choosing "Q#: Update Copilot instructions file for Q#".
+Add these instructions to your settings by opening the command palette (ctrl+shift+p or cmd+shift+p) and choosing "QDK: Add Copilot instructions file for Q# and OpenQASM".
 
 ![image](https://github.com/user-attachments/assets/4643b551-d066-4962-b0c9-1b228bc2b102)
 
@@ -20,7 +20,7 @@ You will see a confirmation prompt before your user configuration gets updated.
 
 ![image](https://github.com/user-attachments/assets/28741a1b-98a8-4cb2-b517-14e3b7c799c7)
 
-Now, whenever you use GitHub Copilot Chat to work in Q# related contexts, these instructions will be added to your context. You can always manually configure this setting in `chat.instructionsFilesLocations`.
+Now, whenever you use GitHub Copilot Chat to work in Q# and OpenQASM files, these instructions will be added to your context. You can always manually configure this setting in `chat.instructionsFilesLocations`.
 
 ## Tip 2: Use the QDK tools
 
@@ -28,7 +28,7 @@ Now, whenever you use GitHub Copilot Chat to work in Q# related contexts, these 
 
 What makes agent mode so powerful is its ability to call specialized [tools](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode#_agent-mode-tools) that perform specific development tasks.
 
-The QDK extension includes a set of tools to allow working with Q# and Azure Quantum. You can run simulate Q#, show circuit diagrams, and perform resource estimation directly from the Copilot chat view. You can also connect to your Azure Quantum workspace, submit jobs, see their status and results, etc.
+The QDK extension includes a set of tools to allow working with Q# and Azure Quantum. You can simulate Q#, show circuit diagrams, and perform resource estimation directly from the Copilot chat view. You can also connect to your Azure Quantum workspace, submit jobs, see their status and results, etc.
 
 Make sure these tools are enabled by clicking the Tools icon at the bottom of the chat input box.
 
@@ -40,7 +40,7 @@ This will bring up a list showing all the enabled tools - you'll want to make su
 
 ## Tip 3: Try different models
 
-**Choose a model that works best for for your workflow, such as Claude 3.7 Sonnet for Q# development.**
+**Choose a model that works best for your workflow, such as Claude 3.7 Sonnet for Q# development.**
 
 Copilot will let you use different [language models](https://code.visualstudio.com/docs/copilot/language-models). Different models have different strengths, so it's worth exploring how they perform at the specific tasks you want to do. Take a look at the selections in the drop down at the bottom of the chat input box.
 
@@ -50,7 +50,7 @@ At the time of writing, we've been impressed with Claude 3.7 Sonnet's ability to
 
 ## That's it!
 
-You're all set up to explore quantum computing, Q# and Azure Quantum.
+You're all set up to explore quantum computing, Q#, OpenQASM and Azure Quantum.
 
 For starters, here are a few prompts you can throw at it - but go ahead and challenge agent mode with your own specific requests and advanced scenarios!
 
