@@ -6,10 +6,10 @@ This extension provides both a rich OpenQASM development environment and Azure Q
 
 - Syntax highlighting and basic syntax features (e.g. brace matching)
 - Error checking in OpenQASM source files
-- Breakpoint debugging and script execution for OpenQASM source files
+- Breakpoint debugging and script execution for OpenQASM source files and debugging with live circuit generation
 - Integration with Azure Quantum for quantum job submission
 - Completions
-- Code lens
+- Code lens (run, run shots with histogram, resource estimate, debug, generate circuit diagram)
 
 ## Samples
 
