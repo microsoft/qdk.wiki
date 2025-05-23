@@ -1,5 +1,3 @@
-# Installation
-
 ## VS Code
 
 To work with Q# files in VS Code, only the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode) is needed. To install, open the 'Extensions' view in the VS Code sidebar, or press F1 and select "Extensions: Install Extensions" from the quick menu, and search for the "Azure Quantum Developer Kit (QDK)" extension.

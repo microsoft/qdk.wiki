@@ -1,5 +1,3 @@
-# Circuit Diagrams from Q# Code
-
 The QDK VS Code extension and `qsharp` Python package both provide the ability to create circuit diagrams from Q# code.
 
 These diagrams capture the quantum operations (gates) that have been applied during the execution of the program.

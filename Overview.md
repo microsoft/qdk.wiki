@@ -1,5 +1,3 @@
-# Overview
-
 The Q# repo publishes several artifacts to assist with quantum development. These are listed below:
 
 - The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode-dev) for working with Q# code - either as standalone files or in Jupyter Notebook cells.

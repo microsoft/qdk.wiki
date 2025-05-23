@@ -1,5 +1,3 @@
-# Qiskit Interop
-
 The modern QDK provides interoperability with Qiskit circuits built upon the core Q# compiler infrastructure.
 
 Leveraging the Q# compiler's capabilities for analysis, transformation, code generation, and simulation, the Qiskit interop provided by the QDK includes:

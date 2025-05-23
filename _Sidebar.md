@@ -1,9 +1,37 @@
-**Docs**
+**Q# Wiki**
 
+**Overview**
+* [[Home]]
 * [[Overview]]
 * [[Installation]]
-* [[Editing Q# in VS Code]]
-* [[Working with Jupyter Notebooks]]
-* [[Submitting jobs to Azure Quantum]]
+
+**Q# language & features**
+* [[Q# Structs]]
+* [[Q# External Dependencies (Libraries)]]
 * [[Differences from the previous QDK]]
+* [[V1.3 features]]
+* [[Curated list of Q# libraries]]
+* [[Advanced Topics and Configuration]]
+
+**VS Code**
+* [[Editing Q# in VS Code]]
+* [[Make the best of Q# and VS Code agent mode]]
+* [[Testing Q# Code in VS Code]]
+
+**Python**
+* [[Invoking Q# callables from Python]]
+* [[Working with Jupyter Notebooks]]
+* [[Qiskit Interop]]
+* [[Windows on ARM64]]
+
+**Circuit diagrams**
 * [[Circuit Diagrams from Q# Code]]
+* [[Circuit Editor]]
+
+**Azure Quantum**
+* [[Submitting jobs to Azure Quantum]]
+* [[QIR]]
+
+**For contributors**
+* [[Markdown and LaTeX guidelines]]
+* [[Release process]]

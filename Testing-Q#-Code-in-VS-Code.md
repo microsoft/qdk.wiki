@@ -1,5 +1,3 @@
-# Unit Testing in Q#
-
 ## Overview
 
 Q# supports a `@Test()` annotation which, when applied to a callable, turns it into a unit test.
