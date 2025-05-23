@@ -438,7 +438,7 @@ The use of an integer that depends on a measurement result in an array index can
 
 Code: `Qsc.CapabilitiesCk.ReturnWithinDynamicScope`
 
-This indicates that the program uses a return from a function or operation that may be conditionally skipped based on a measurement result when compiling for a target profile that does not support adaptive execution. This typically occurs when compiling for the Base Profile, which requires all measurements to be deferred to the end of execution and cannot support control flow that changes at runtime based on measurement results. For example, the following code performs an early return based on a measurement result:
+This indicates that the program uses a return from a function or operation that may be conditionally skipped based on a measurement result. For example, the following code performs an early return based on a measurement result:
 
 ```qsharp
 operation Main() : Result {
@@ -452,7 +452,7 @@ operation Main() : Result {
 }
 ```
 
-The use of returns that may be conditionally skipped based on a measurement result cannot be included in a program compiled for a target profile that does not support adaptive execution.
+Instead, consider patterns like the use an update of a mutable variable or implicit returns, which avoid the control flow short-circuiting behavior of explict returns.
 
 ### Loop with Dynamic Condition
 

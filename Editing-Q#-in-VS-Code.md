@@ -26,13 +26,13 @@ After developing a Q# quantum algorithm, you have the option to run your code. T
 
 ### Running Locally on a Quantum Simulator
 
-In VS Code, access the Command Palette (`ctrl`/`cmd`+`shift`+`P`). Run the command "Debug: Run Q# File". This will run the file on your computer, using a quantum simulator. (You can also use the Play icon and drop-down in the top-right of the editor. See the screenshot in `Debugging Locally` section following. Or simply press Ctrl-F5). Note that this command only appears if you currently have a ".qs" file selected and open. You can see the output from the program in the VS Code `Debug Console` output pane.
+In VS Code, access the Command Palette (`ctrl`/`cmd`+`shift`+`P`). Run the command "Debug: Run File". This will run the file on your computer, using a quantum simulator. (You can also use the Play icon and drop-down in the top-right of the editor. See the screenshot in `Debugging Locally` section following. Or simply press Ctrl-F5). Note that this command only appears if you currently have a ".qs" file selected and open. You can see the output from the program in the VS Code `Debug Console` output pane.
 
 ### Debugging Locally
 
 The extension includes a debugger. The debugger can handle typical breakpoint-style debugging (step into, over, out of, etc) as well as render program state.
 
-To start the debugger, click the debug icon in the top left of VS Code. Select "Debug Q# File".
+To start the debugger, click the debug icon in the top left of VS Code. Select "Debug File".
 <img alt="image" src="https://github.com/microsoft/qsharp/assets/12157751/396a86b9-94f8-45a2-ba53-25a37f0c44a8">
 
 From here, the state of the program should be visible in the debugger pane on the left, and breakpoints will work. You can see the qubit state as well as local variable state in the "Variables" section:
