@@ -103,3 +103,5 @@ import statement will look something like `import MyCirucit.MyCircuit;`. Please 
 3. The operation will return `Unit` unless there are measurement gates in the circuit. If there is one measurement, it will return a single `Result` for that measurement. If there are multiple measurements, it will return a `Result` array. The order of results in the array correspond to the order of the measurements in the circuit, by column left-to-right first, then if multiple measurements are in the same column, top-to-bottom within a column.
 
 4. The signature of the circuit operation should update in real time with edits to the circuit file.
+
+5. The Q# program should run with calls to the circuit file.
