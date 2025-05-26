@@ -1,6 +1,4 @@
-# Circuit Editor Bug Bash Instructions
-
-## Creating a Q# Project with a Circuit File
+# Creating a Q# Project with a Circuit File
 
 1. Create an Empty Project Folder
 
@@ -22,7 +20,7 @@
    - Inside the src folder, add a new file with the .qsc extension (for example, MyCircuit.qsc).
    - You can now open this file and use the Circuit Editor to design your quantum circuit.
 
-## Scenarios to test
+# Scenarios to test
 
 Test each action and note any unexpected behavior or UI issues.
 
