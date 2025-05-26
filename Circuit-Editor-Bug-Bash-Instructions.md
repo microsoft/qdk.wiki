@@ -20,7 +20,7 @@
    - Inside the src folder, add a new file with the .qsc extension (for example, MyCircuit.qsc).
    - You can now open this file and use the Circuit Editor to design your quantum circuit.
 
-# Scenarios to test
+# Editor Scenarios to test
 
 Test each action and note any unexpected behavior or UI issues.
 
@@ -89,3 +89,17 @@ Example of Adding a gate with an argument:
 Example of measurement lines readjusting:
 
 ![CE - measurement gates](https://github.com/user-attachments/assets/8097ea7b-3eea-4dc9-ab9c-6d4e2997ea5f)
+
+# Test Q# Interoperability
+Circuits defined in circuit files are exposed to Q# as operations. In the same project as the circuit file, find the Main.qs file and the Main operation or entry point. In the Main operation's body, start typing the name of the circuit file and you should see an auto-completion popup for the circuit operation with the 
+![image](https://github.com/user-attachments/assets/fb2a688f-16c9-4c98-8e42-bba80b4516b0)
+ symbol next to it. Select the auto-completion and Q# will insert the import statement into your code and complete the name of the circuit operation. The 
+import statement will look something like `import MyCirucit.MyCircuit;`. Please test the following scenarios:
+
+1. An empty circuit operation will take no arguments. Otherwise it will take a single qubit register in the form of a `Qubit` array. The description of the circuit should tell the user how many qubits are expected in the array. If less than the necessary qubits are provided, a runtime error should occur.
+
+2. If the circuit contains no measurements or reset gates (blue gates in the default VS Code theme), then the operation will be adjointable and controllable.
+
+3. The operation will return `Unit` unless there are measurement gates in the circuit. If there is one measurement, it will return a single `Result` for that measurement. If there are multiple measurements, it will return a `Result` array. The order of results in the array correspond to the order of the measurements in the circuit, by column left-to-right first, then if multiple measurements are in the same column, top-to-bottom within a column.
+
+4. The signature of the circuit operation should update in real time with edits to the circuit file.
