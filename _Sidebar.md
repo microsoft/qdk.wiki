@@ -39,4 +39,4 @@
 * [[Markdown and LaTeX guidelines]]
 * [[Release process]]
 * [[Manual Validation]]
-* [[Circuit Editor Bug Bash]]
+* [[Circuit Editor Bug Bash Instructions]]
