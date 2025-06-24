@@ -26,7 +26,7 @@ You will also need to install the following extensions for VS Code:
 
 - Python: [Python - Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-python.python)
 - Jupyter extension pack:  [Jupyter - Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter)
-- Azure Quantum Developer Kit: [Azure Quantum Developer Kit (QDK) Preview - Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode-dev)
+- Azure Quantum Developer Kit: [Azure Quantum Developer Kit (QDK) - Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode)
 
 For more information on getting started with Jupyter Notebooks in VS Code, see the documentation at VS Code: [Working with Jupyter Notebooks in Visual Studio Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks) 
 
