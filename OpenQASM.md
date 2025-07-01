@@ -217,7 +217,7 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 - Defcal statements
 - Delay statements
 
-Tracked in [OpenQASM Unsupported Features](https://github.com/microsoft/qsharp/issues/2471)
+Tracked in [OpenQASM Missing Language Features #2471](https://github.com/microsoft/qsharp/issues/2471)
 
 ### Issues
 
