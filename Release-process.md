@@ -1,10 +1,13 @@
 Some high-level notes for the team when doing a release.
 
-1. Ensure all issues and PRs targeting the release are checked in.
 1. Figure out the build number for the next release.
-    1. For the first of a new major or minor release, update `major_minor` in `./version.py` and start patch version from `0` again.
-    1. For a patch release, choose the next sequential patch number for the `<major>.<minor>` in use.
     1. If unsure, check <https://pypi.org/project/qsharp/#history> or <https://www.npmjs.com/package/qsharp-lang?activeTab=versions> to see what the prior version was.
+1. To set the version for a new release across the codebase, run the `./version.py` script with the `--set` option, i.e. `python version.py --set 1.20.0`
+1. Draft a release in GitHub, and update the `./source/vscode/changelog.md` with similar contents.
+    1. Note: I find it useful to generate the release on GitHub, but then edit in the changelog.md, and when done there paste the markdown
+    for the release back into the GitHub release.
+    1. You can type the new tag in GitHub and ask it to 'Generate' the release notes. The tag will not get created until the release is published.
+1. Ensure all issues and PRs targeting the release are checked in.
 3. Determine if this will be a `dev`, `rc`, or `stable` release.
 4. Navigate internally to the "microsoft.qsharp-lang.release" pipeline in ADO and click "Run pipeline"
   1. Ensure the "branch/tag" is set as appropriate (usually `main`).
