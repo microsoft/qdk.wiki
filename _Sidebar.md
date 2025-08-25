@@ -12,6 +12,7 @@
 * [[V1.3 features]]
 * [[Curated list of Q# libraries]]
 * [[Advanced Topics and Configuration]]
+* [[QDK Profile Selection]]
 
 **OpenQASM support**
 * [[OpenQASM]]
