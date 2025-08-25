@@ -99,9 +99,13 @@ If a Python value cannot be converted into the correct Q# type or the wrong numb
 
 Not all Q# types support conversion from/to Python; if a callable has arguments or return values of these types, invoking the function will trigger a runtime exception:
 
-<img width="1020" alt="image" src="https://github.com/user-attachments/assets/44ab65c6-71ac-4699-a048-a7002fdb33cc" />
+<img width="1020" alt="image" src="https://github.com/user-attachments/assets/4bb27953-f4e6-4b41-a0d5-260663fe4ecf" />
 
-Unsupported interop types include Qubits, structs/user-defined-types, and other callables.
+Unsupported interop types include Qubits, Ranges, and other callables.
+
+User defined types are supported as long as they have the same shape as the expected Q# type.
+
+<img width="1020" alt="image" src="https://github.com/user-attachments/assets/0f6c1757-89d6-44c9-988c-b19a6b6372de" />
 
 ## Projects as Modules
 
