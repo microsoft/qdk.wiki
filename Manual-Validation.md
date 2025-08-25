@@ -6,7 +6,7 @@
   - `pip install .\source\pip\`
   - `pip install .\source\widgets\`
 - new terminal in repo root:
-  - `cd vscode`
+  - `cd .\source\vscode\`
   - `npm start`
   - This will start a browser instance of VS Code
 
