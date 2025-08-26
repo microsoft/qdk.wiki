@@ -2,9 +2,7 @@ Quantum Intermediate Representation (QIR) is a program representation based on L
 
 QIR specifies different [profiles](https://github.com/qir-alliance/qir-spec/blob/main/specification/v0.1/7_Profiles.md) for different hardware capabilities. The Q# compiler can generate QIR that is compatible with the [Base Profile](https://github.com/qir-alliance/qir-spec/blob/main/specification/under_development/profiles/Base_Profile.md), which is limited to programs that can be represented as a sequence of operations. The compiler can also generate QIR that is compatible with the [Adaptive Profile](https://github.com/qir-alliance/qir-spec/blob/main/specification/under_development/profiles/Adaptive_Profile.md). The 'Adaptive_RI' profile allows additional capabilities such as mid-circuit measurement, branching based on measurement results or performing classical integer computations at runtime, and gets its name from the adaptive profile and two extensions: qubit reset support and integer computation.
 
-Q# code that runs in the local simulator is not limited to any subset of QIR described in a 'profile'. We refer to this as `Unrestricted`. When developing Q# code, you can set the target profile via either the "Set the Azure Quantum QIR target profile" command (as shown below) or clicking on the editor status bar which will display the current target profile (either "QIR base", "Unrestricted" or "QIR Adaptive RI" if the experimental settings are enabled).
-
-<img width="431" alt="image" src="https://github.com/microsoft/qsharp/assets/993909/f7f8441f-3356-431b-a27e-067bd76b7a7d">
+Q# code that runs in the local simulator is not limited to any subset of QIR described in a 'profile'. We refer to this as `Unrestricted`. When developing Q# code, you can set the target profile via either the "targetProfile" setting in the qsharp.json project file, or if you are not working in a project via an argument to the `@EntryPoint()` attribute, for example `@EntryPoint(Base)`. When working with OpenQASM files, the profile can be set with the profile pragma, for example `#pragma qdk.qir.profile adaptive_ri`. See [[QDK Profile Selection]] for more details on profile selection.
 
 If the current program is not compatible with the selected target profile, you will get errors in the editor when targeting "QIR Base" or "QIR Adaptive RI". If the program is compatible, you can view the generated QIR via the "Get QIR for the current Q# program" menu item (also shown in the clipping above).
 
@@ -315,7 +313,7 @@ let i = 1;
 CountDown(i);
 ```
 
-It is worth noting that this analysis does not guarantee that the recursion terminates; if a cyclic function is invoked with a value that causes an infinite recursiion QIR code generation can hang or run out of memory.
+It is worth noting that this analysis does not guarantee that the recursion terminates; if a cyclic function is invoked with a value that causes an infinite recursion QIR code generation can hang or run out of memory.
 
 The use of cyclic functions called with arguments that depend on measurement results cannot be included on in a program compiled for a target profile that does not support multiple declared functions.
 
