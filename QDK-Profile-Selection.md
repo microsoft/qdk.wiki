@@ -31,7 +31,7 @@ Note that the pragma, along with all non-comment content in a QASM file, has to 
 
 ## Unspecified Profile
 
-In all these scenarios, the specification of the profile is optional. If a profile is not specified, the compilation will assume the least restrictive profile needed for the action taken. For example, generating a circuit visual locally has no special requirements, so a profile of `Unrestricted` will be used, but generating QIR locally requires at `Adaptive_RIF` capabilities, so `Adaptive_RIF` will be used if no profile is specified. The same is true for Azure submission; whatever the required capabilities of the target are determines the profile used in the submission, if no profile is otherwise specified.
+In all these scenarios, the specification of the profile is optional. If a profile is not specified, the compilation will assume the least restrictive profile needed for the action taken. For example, generating a circuit visual locally has no special requirements, so a profile of `Unrestricted` will be used, but generating QIR locally requires at `Adaptive_RIF` capabilities, so `Adaptive_RIF` will be used if no profile is specified. The same is true for Azure submission: whatever the required capabilities of the target are determines the profile used in the submission, if no profile is otherwise specified.
 
 ## Notes
 
