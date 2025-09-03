@@ -10,17 +10,23 @@ Agent mode works great out of the box, but we can optimize it to work even bette
 
 **Add Copilot instructions to your workspace by invoking the command "QDK: Add Copilot instructions file for Q# and OpenQASM".**
 
-GitHub Copilot can be configured to look for [instruction files](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files). These files provide custom instructions, written in natural language, to customize Copilot for your development flow. Luckily, when it comes to working with the QDK, you don't need to write your own instructions - the QDK includes a prepared set of instructions for Copilot, that include best practices for Q#, OpenQASM and Azure Quantum.
+GitHub Copilot can be configured to look for [instruction files](https://code.visualstudio.com/docs/copilot/copilot-customization#_instruction-files). These files provide instructions to customize Copilot for your development flow. Luckily, when it comes to working with the QDK, you don't need to write your own instructions - the QDK includes a prepared set of instructions for Copilot, that include best practices for Q#, OpenQASM and Azure Quantum.
 
-Add these instructions to your settings by opening the command palette (ctrl+shift+p or cmd+shift+p) and choosing "QDK: Add Copilot instructions file for Q# and OpenQASM".
+When you first install the extension, you will see a prompt to add these instructions to your settings. 
 
-![image](https://github.com/user-attachments/assets/4643b551-d066-4962-b0c9-1b228bc2b102)
+<img width="465" height="163" alt="image" src="https://github.com/user-attachments/assets/27400727-4bbf-4199-98d1-e07b47be0cc5" />
+
+You can also manually add the instructions at any time by opening the command palette (ctrl+shift+p or cmd+shift+p) and choosing "QDK: Add Copilot instructions file for Q# and OpenQASM".
+
+<img width="612" height="73" alt="image" src="https://github.com/user-attachments/assets/a9393472-77f0-4fad-a2d3-8435e0879d1e" />
 
 You will see a confirmation prompt before your user configuration gets updated. 
 
-![image](https://github.com/user-attachments/assets/28741a1b-98a8-4cb2-b517-14e3b7c799c7)
+<img width="269" height="365" alt="image" src="https://github.com/user-attachments/assets/c7380a50-2a1c-485e-a683-4719d1422c95" />
 
 Now, whenever you use GitHub Copilot Chat to work in Q# and OpenQASM files, these instructions will be added to your context. You can always manually configure this setting in `chat.instructionsFilesLocations`.
+
+In the following screenshot, you can see that a Q# file is in the current context.
 
 ## Tip 2: Use the QDK tools
 
