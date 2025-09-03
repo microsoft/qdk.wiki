@@ -38,21 +38,21 @@ The QDK extension includes a set of tools to allow working with Q# and Azure Qua
 
 Make sure these tools are enabled by clicking the Tools icon at the bottom of the chat input box.
 
-![image](https://github.com/user-attachments/assets/d2d501b0-29b3-46c8-aaa9-4246b326a5ff)
+<img width="464" height="121" alt="image" src="https://github.com/user-attachments/assets/2cdeb6e3-bbfe-4b6b-8437-9d6767e97b82" />
 
 This will bring up a list showing all the enabled tools - you'll want to make sure that all the tools under "Azure Quantum Development Kit (QDK)" are enabled.
 
-![image](https://github.com/user-attachments/assets/e7f147d9-7c89-464e-bd28-eb2408a1491e)
+<img width="613" height="538" alt="image" src="https://github.com/user-attachments/assets/10f9946f-0f38-44ae-98cb-009099dea04e" />
 
 ## Tip 3: Try different models
 
-**Choose a model that works best for your workflow, such as Claude 3.7 Sonnet for Q# development.**
+**Choose a model that works best for your workflow, such as GPT-5 or Claude Sonnet 3.5.**
 
 Copilot will let you use different [language models](https://code.visualstudio.com/docs/copilot/language-models). Different models have different strengths, so it's worth exploring how they perform at the specific tasks you want to do. Take a look at the selections in the drop down at the bottom of the chat input box.
 
-![image](https://github.com/user-attachments/assets/bc4f3adf-04b2-4a91-b52f-76bfb8f28273)
+<img width="208" height="346" alt="image" src="https://github.com/user-attachments/assets/84a68e01-7a07-4e53-a414-1d119aa7d1e6" />
 
-At the time of writing, we've been impressed with Claude 3.7 Sonnet's ability to write and understand Q# code, and to integrate with the Azure Quantum tools - but models change quickly, so do experiment!
+At the time of writing, we've been impressed with **GPT-5**, **Claude Sonnet 3.5** and **Claude Sonnet 4**'s ability to write and understand Q# code, and to integrate with the Azure Quantum tools - but models change quickly, so do experiment!
 
 ## That's it!
 
