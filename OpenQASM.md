@@ -9,6 +9,7 @@ This extension provides both a rich OpenQASM development environment and Azure Q
 - Breakpoint debugging and script execution for OpenQASM source files and debugging with live circuit generation
 - Integration with Azure Quantum for quantum job submission
 - Completions
+- Find references, go to definition, symbol rename
 - Code lens (run, run shots with histogram, resource estimate, debug, generate circuit diagram)
 
 ## Samples
@@ -201,17 +202,15 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 ### Unsupported or unimplemented OpenQASM language features
 
 - `angle` input variables must be defined as `float`
-- Array references (passing arrays as parameters)
-  - `Qubit[n]` and `bit[n]` _are_ supported as parameters
 - Extern functions
-- Built-in `pow` function
-- `sizeof` and `durationof` calls
+- Built-in `pow` function (will be deprecated in OpenQASM language spec)
+- `durationof` calls
 - Hardware qubit ids
 - Duration type value, this includes supplying durations on `gate` and `box` instructions.
 - Stretch type values
 - `break` keyword
 - `continue` keyword
-- Alias declarations
+- Alias declarations for bit registers
 - Calibration statements
 - Calibration grammar statements
 - Defcal statements
