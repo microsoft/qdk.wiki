@@ -203,7 +203,7 @@ This is an early release of OpenQASM support in the QDK and its capabilities wil
 
 - `angle` input variables must be defined as `float`
 - Extern functions
-- Built-in `pow` function (will be deprecated in OpenQASM language spec)
+- Built-in `pow` function (deprecated in OpenQASM 3.1.0 language spec)
 - `durationof` calls
 - Hardware qubit ids
 - Duration type value, this includes supplying durations on `gate` and `box` instructions.
