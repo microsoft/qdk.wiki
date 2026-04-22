@@ -27,6 +27,7 @@
 * [[Working with Jupyter Notebooks]]
 * [[Qiskit Interop]]
 * [[Windows on ARM64]]
+* [[QDK Python Simulators]]
 
 **Circuit diagrams**
 * [[Circuit Diagrams from Q# Code]]
