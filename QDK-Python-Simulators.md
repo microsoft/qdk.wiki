@@ -6,16 +6,16 @@ All samples assume `pip install qdk` (add `[qiskit]` where noted). Import paths 
 
 ## Summary
 
-| Simulator                               | Python API                                      | Noise           | Typical use                                                          |
-| --------------------------------------- | ----------------------------------------------- | --------------- | -------------------------------------------------------------------- |
-| `SparseSim` (default)                   | `qsharp.run`                                    | `NoiseConfig`   | Sparse-state simulation of Q# programs                               |
-| `SparseSim` (default)                   | `openqasm.run`                                  | `NoiseConfig`   | Sparse-state simulation of OpenQASM programs                         |
-| `NeutralAtomDevice`                     | `NeutralAtomDevice.simulate(..., type=...)`     | `NoiseConfig`   | Device-level simulation with Clifford, CPU, or GPU backend           |
-| `run_qir`                               | `qdk.simulation.run_qir(qir, type=...)`         | `NoiseConfig`   | Simulate a QIR module on a Clifford / CPU / GPU backend              |
-| `QSharpBackend`                         | `qdk.qiskit.QSharpBackend`                      | None            | Qiskit circuits on the sparse state simulator                        |
-| `NeutralAtomBackend`                    | `qdk.qiskit.NeutralAtomBackend`                 | `NoiseConfig`   | Qiskit circuits on the neutral-atom device simulator                 |
-| `DensityMatrixSimulator` (experimental) | `qsharp.noisy_simulator.DensityMatrixSimulator` | Kraus operators | Low-level mixed-state simulation for custom channels and decoherence |
-| `StateVectorSimulator` (experimental)   | `qsharp.noisy_simulator.StateVectorSimulator`   | Kraus operators | Low-level pure-state simulation built from custom Kraus operators    |
+| Simulator                               | Python API                                  | Noise           | Typical use                                                          |
+| --------------------------------------- | ------------------------------------------- | --------------- | -------------------------------------------------------------------- |
+| `SparseSim` (default)                   | `qsharp.run`                                | `NoiseConfig`   | Sparse-state simulation of Q# programs                               |
+| `SparseSim` (default)                   | `openqasm.run`                              | `NoiseConfig`   | Sparse-state simulation of OpenQASM programs                         |
+| `NeutralAtomDevice`                     | `NeutralAtomDevice.simulate(..., type=...)` | `NoiseConfig`   | Device-level simulation with Clifford, CPU, or GPU backend           |
+| `run_qir`                               | `qdk.simulation.run_qir(qir, type=...)`     | `NoiseConfig`   | Simulate a QIR module on a Clifford / CPU / GPU backend              |
+| `QSharpBackend`                         | `qdk.qiskit.QSharpBackend`                  | None            | Qiskit circuits on the sparse state simulator                        |
+| `NeutralAtomBackend`                    | `qdk.qiskit.NeutralAtomBackend`             | `NoiseConfig`   | Qiskit circuits on the neutral-atom device simulator                 |
+| `DensityMatrixSimulator` (experimental) | `qdk.simulation.DensityMatrixSimulator`     | Kraus operators | Low-level mixed-state simulation for custom channels and decoherence |
+| `StateVectorSimulator` (experimental)   | `qdk.simulation.StateVectorSimulator`       | Kraus operators | Low-level pure-state simulation built from custom Kraus operators    |
 
 ## Sparse state simulator (default)
 
@@ -275,7 +275,7 @@ counts = job.result().get_counts()
 
 ## `DensityMatrixSimulator` (experimental)
 
-`qsharp.noisy_simulator.DensityMatrixSimulator` is a low-level simulator that applies user-supplied quantum `Operation`s (lists of Kraus operators) and `Instrument`s to a density matrix. It does not run Q# or QIR programs directly.
+`qdk.simulation.DensityMatrixSimulator` is a low-level simulator that applies user-supplied quantum `Operation`s (lists of Kraus operators) and `Instrument`s to a density matrix. It does not run Q# or QIR programs directly.
 
 The density matrix simulator is faster than the `StateVectorSimulator` because it evolves the full probability space of the system at once. You only need to run the simulation once and then draw all the samples you need from the final density matrix. However, it is more memory-intensive.
 
@@ -289,7 +289,7 @@ Use it when:
 
 ```python
 import numpy as np
-from qdk.qsharp.noisy_simulator import Operation, Instrument, DensityMatrixSimulator
+from qdk.simulation import Operation, Instrument, DensityMatrixSimulator
 
 # Bit-flip channel with probability p.
 p = 0.1
@@ -309,7 +309,7 @@ rho = sim.get_state().data()
 
 ## `StateVectorSimulator` (experimental)
 
-`qsharp.noisy_simulator.StateVectorSimulator` is a low-level simulator that applies user-supplied quantum `Operation`s (lists of Kraus operators) and `Instrument`s to a state vector. It does not run Q# or QIR programs directly.
+`qdk.simulation.StateVectorSimulator` is a low-level simulator that applies user-supplied quantum `Operation`s (lists of Kraus operators) and `Instrument`s to a state vector. It does not run Q# or QIR programs directly.
 
 Use it when:
 
@@ -319,7 +319,7 @@ Use it when:
 
 ```python
 import numpy as np
-from qdk.qsharp.noisy_simulator import Operation, Instrument, StateVectorSimulator
+from qdk.simulation import Operation, Instrument, StateVectorSimulator
 
 H = (1 / np.sqrt(2)) * np.array([[1, 1], [1, -1]], dtype=complex)
 hadamard = Operation([H])
