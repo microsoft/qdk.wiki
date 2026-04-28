@@ -29,7 +29,7 @@ Use it when:
 
 ```python
 from qdk import qsharp
-from qsharp._qsharp import NoiseConfig
+from qdk.simulation import NoiseConfig
 
 qsharp.eval("""
 operation BellPair() : (Result, Result) {
@@ -59,7 +59,7 @@ The same simulator runs OpenQASM programs via `openqasm.run`, with the same nois
 
 ```python
 from qsharp import openqasm
-from qsharp._qsharp import NoiseConfig
+from qdk.simulation import NoiseConfig
 
 qasm = """
 OPENQASM 3.0;
