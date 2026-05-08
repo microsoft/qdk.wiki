@@ -1,4 +1,7 @@
-The `qsharp` Python package has been replaced by [`qdk`](https://pypi.org/project/qdk/).
+> [!IMPORTANT]
+> This page's accuracy is pending the merging of PR [#3192](https://github.com/microsoft/qdk/pull/3192)
+
+The [`qsharp`](https://github.com/microsoft/qdk/tree/main/source/pip/qsharp) Python package has been replaced by [`qdk`](https://github.com/microsoft/qdk/tree/main/source/qdk_package/qdk).
 The `qsharp` package is now a thin compatibility shim. Existing code will continue to work,
 but you will see a `DeprecationWarning` on import. The `qsharp` package will be removed in a
 future release.
