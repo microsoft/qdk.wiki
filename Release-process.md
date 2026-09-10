@@ -2,7 +2,7 @@ Some high-level notes for the team when doing a release.
 
 1. Determine if this will be a `dev`, `rc`, or `stable` release.
 1. Figure out the build number for the next release.
-    1. If unsure, check <https://pypi.org/project/qsharp/#history> or <https://www.npmjs.com/package/qsharp-lang?activeTab=versions> to see what the prior version was.
+    1. If unsure, check <https://pypi.org/project/qdk/#history> or <https://www.npmjs.com/package/qsharp-lang?activeTab=versions> to see what the prior version was.
 1. [Stable only] To set the version for a new stable release across the codebase, run the `./version.py` script with the `--set` option, i.e. `python version.py --set 1.20.0`
 1. [Stable only] For a stable release, draft a release in GitHub, and update the `./source/vscode/changelog.md` with similar contents.
     1. Note: I find it useful to generate the release notes on GitHub, but then edit in the changelog.md, and when done there paste the markdown
