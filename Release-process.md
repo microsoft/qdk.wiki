@@ -9,7 +9,7 @@ Some high-level notes for the team when doing a release.
     for the release back into the GitHub release.
     1. You can type the new tag in GitHub and ask it to 'Generate' the release notes. The tag will not get created until the release is published.
 1. [Stable only] For a stable release, open a PR that bumps the version numbers and changelog.md contents (if needed). Merge when ready.
-1. Navigate internally to the "microsoft.qsharp-lang.release" pipeline in ADO and click "Run pipeline"
+1. Navigate internally to the "microsoft.qdk.release" pipeline in ADO and click "Run pipeline"
   1. Ensure the "branch/tag" is set as appropriate (usually `main`).
   1. Click on the "Variables" field and ensure `BUILD_NUMBER` is the patch version chosen above, and `BUILD_TYPE` is `dev`, `rc`, or `stable`
   1. Click "Run" to start the pipeline. It usually takes about 45 - 50 mins to build all artifacts for all platforms.
