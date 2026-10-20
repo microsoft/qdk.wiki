@@ -2,7 +2,19 @@ The QDK ships Python packages (wheels) to PyPI with compiled binaries. Due to th
 
 There are many Linux distros out there, and each of these has also evolved over time. To support building a "wheel" to support multiple Linux platforms, the "manylinux" specification was defined (see <https://peps.python.org/pep-0600/>). This is effectively a wheel naming strategy to indicate which Linux platforms the wheel should work on, largely defined by the version of `glibc` that comes with the OS. 
 
-A challenge when building and shipping 'official' from within Microsoft is that due to "secure supply chain" requirements, the Linux versions available on the build agents are typically all less than 5 years old. However, to build a Python wheel in a way that guarantees it will work on a version of `glibc`, you pretty much need to build the wheel on a Linux OS that has that `glibc` version. A popular target for wheels is `glibc` version 2.28 (which maps to `manylinux_2_28`), which shipped with RHEL 8, Debian 10, Fedora 29, etc. around 2019. At the time of writing, packages such as numpy, scipy, matplotlib, etc. all support `manylinux_2_28`.
+A challenge when building and shipping 'official' packages from within Microsoft is that due to "secure supply chain" requirements, the Linux versions available on the build agents are typically all less than 5 years old. However, to build a Python wheel in a way that guarantees it will work on a version of `glibc`, you pretty much need to build the wheel on a Linux OS that has that `glibc` version. A popular target for wheels is `glibc` version 2.28 (which maps to `manylinux_2_28`), which shipped with RHEL 8, Debian 10, Fedora 29, etc. around 2019. (RHEL has a 10-year support lifecycle, meaning RHEL 8 (with `glibc` 2.28) is supported until 2029). At the time of writing, packages such as numpy, scipy, matplotlib, etc. all support `manylinux_2_28`.
 
-In order to build Python packages for `manylinux_2_28` on compliant ADO build agents, the build step of the pipeline can run inside a Linux container image. This wiki page will outline how that is set up for the QDK.
+In order to build Python packages for older Linux versions on compliant ADO build agents, the build step of the pipeline can run inside a Linux container image with the targetted `glibc` version - such as RedHat's UBI8 image (see <https://developers.redhat.com/articles/ubi-faq>). This wiki page will outline how that is set up for the QDK.
 
+## The infrastructure
+
+As a best practice, an ADO build should try to avoid accessing "external" resources. As such, the artifacts needed for the build stage are stored on ADO and Azure resources that can be accessed with 'network isolation'. The below is a high-level overview.
+
+- An "Azure Container Registry" (ACR) is created to host the container images.
+- A base image of a Linux OS to use for the build stage is imported into the ACR (e.g. `UBI8`)
+- A derived image (`qdk-base`) is created from `UBI8` via a Dockerfile to install the system packages needed (e.g. gcc, make, tar, etc.)
+- A further derived image (`qdk-build`) is created from `qdk-base` that includes the build tools needed for the QDK (e.g. Rust, Python3.15, LLVM20). These are sourced from internal "secure supply chain" feeds.
+- A new ADO pipeline is created so that the above images may be easily updated in an automated fashion.
+- The "publish" pipeline is updated to run the Linux build task inside a container using the `qdk-build` image.
+
+Note that once the `qdk-base` image above has been created, the steps after that do not require access to any external resources. The build stage that runs inside the container can still be configured to use ADO feeds for crates.io, PyPI, etc.
