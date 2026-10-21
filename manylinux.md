@@ -30,3 +30,11 @@ At a high-level, the resources and data flow is shown in the diagram below.
 The Dockerfiles, container image pipeline, ACR tasks, etc. used by the QDK can be seen at <https://github.com/microsoft/qdk/tree/main/.ado/images>
 
 Release pipeline updates to run the build phase for Linux platforms inside the container can be seen in the `.ado/release.yml` changes in the PR at <https://github.com/qir-alliance/pyqir/pull/375/changes> 
+
+## Updating
+
+RedHat regularly updates the UBI8 image and dnf packages with the latest security fixes. You can view the latest images and their tags at <https://catalog.redhat.com/en/software/containers/ubi8/ubi/5c359854d70cc534b3a3784e>. Follow the steps outlined in <https://github.com/microsoft/qdk/blob/main/.ado/images/README.md> to import the updated UBI8 image into ACR, and then run the ACR task to rebuild the `qdk-base` image from the `UBI8` image with the latest `dnf` packages installed.
+
+The ADO pipeline defined by <https://github.com/microsoft/qdk/blob/main/.ado/images/README.md> builds the `qdk-build` image. Update any artifacts needed (e.g. import the latest Python source into Azure Artifacts and update the releveant `task: UniversalPackages@1` to use it), then run the pipeline pointing to the `qdk-base` image to use to create the new `qdk-build` image.
+
+Note: Newly created `qdk-base` and `qdk-build` images are also tagged as `latest`. The pipeline will also default to using the `latest` tag, but a specific sha256 should be specified for optimal security.
