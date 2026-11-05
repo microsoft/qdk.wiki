@@ -493,4 +493,20 @@ This indicates that the program uses an entry callable or expression that has an
 
 ## Compile-time Stack Depth Limit
 
-The QDK has a limit to the stack depth that can be evaluated at QIR compile time to help protect against stack overflow crashes during compilation.
+The QDK has a limit to the stack depth that can be evaluated during QIR generation to help protect against stack overflow crashes during compilation. This limit can be ignored by using the language feature `"ignore-stack-limit"` in either the project's qsharp.json file or in Python via the `qdk.init` parameter. For example, the following Python code initializes the global QDK contex with the QIR Base profile and stack limits ignored:
+
+```python
+import qdk
+
+qdk.init(target_profile=qdk.TargetProfile.Base, language_features=["ignore-stack-limit"])
+```
+
+Outside of Python, the qsharp.json can also specify language features to use for the project:
+
+```json
+{
+    "languageFeatures": ["ignore-stack-limit"]
+}
+```
+
+Note that disabling stack limits might result in compile-time stack overflows for deeply recursive programs and should be used with caution.
