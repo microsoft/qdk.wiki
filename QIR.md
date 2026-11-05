@@ -490,3 +490,7 @@ This indicates that the program uses an entry callable or expression that has an
 Code: `Qsc.CapabilitiesCk.UseOfAdvancedOutput`
 
 This indicates that the program uses an entry callable or expression that has an unsupported type such as a `String` or user-defined type as part of the output when compiling for a target profile that does not support variables of that type. A type cannot be included in the output of a program unless the target profile includes support for variables of that type.
+
+## Compile-time Stack Depth Limit
+
+The QDK has a limit to the stack depth that can be evaluated at QIR compile time to help protect against stack overflow crashes during compilation.
